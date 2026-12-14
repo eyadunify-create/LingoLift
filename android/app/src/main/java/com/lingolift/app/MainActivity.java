@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
 
     private int langIndex = 0;
     private int levelIndex = 0;
+    private int lessonIndex = -1;
     private final String[] levels = {"A1", "A2", "B1", "B2"};
 
     private SharedPreferences prefs;
