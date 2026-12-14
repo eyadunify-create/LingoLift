@@ -43,6 +43,35 @@ Copy `LingoLift.exe` to any Windows PC and double-click it. Python is not
 needed there. The first start of the exe is slow (about 3-5 seconds), because the
 file unpacks itself. The exe also needs the Windows voices, as described below.
 
+## Get the exe from GitHub (no Windows PC needed)
+
+GitHub has free Windows servers. The file `.github/workflows/build-windows.yml`
+builds `LingoLift.exe` on one of them:
+
+1. Put this project in a GitHub repository and push it to the `main` branch.
+2. Open the repository, click the **Actions** tab, then the run named
+   **Build Windows exe**. The build takes about 5 minutes.
+3. When the run is green, open it and download the file
+   **LingoLift-windows** at the bottom. Inside is `LingoLift.exe`.
+
+For a permanent download link, push a tag such as `v1.0`. The exe is then added
+to the release page of the repository:
+
+```
+git tag v1.0
+git push origin v1.0
+```
+
+## Run the exe you downloaded from GitHub
+
+The download is a ZIP. Unpack it: inside is one file, `LingoLift.exe`.
+Double-click it. There is no setup and no installer. You can keep it on the
+Desktop or copy it to a USB stick.
+
+The first start is slow (a few seconds), because the one file unpacks itself.
+Windows can show a blue box: **Windows protected your PC**. This happens because
+the file has no paid signature. Click **More info**, then **Run anyway**.
+
 ## What you can do
 
 * **Learn** – see a phrase, its English meaning, and a romanisation for Japanese
@@ -82,6 +111,8 @@ internet. Without the package the **Check my speech** button tells you what is m
 | `app.py` | The window, the views and the quiz logic |
 | `languages.py` | All phrases for the 8 languages and their levels |
 | `speech.py` | Text to speech, microphone recording, optional speech check |
+| `assets/icon.ico` | The app icon (window, taskbar, exe file) |
+| `make_icon.py` | Draws `assets/icon.ico` again (optional) |
 | `LingoLift.bat` | Start the app on Windows (needs Python) |
 | `build-exe.bat` | Build `dist\LingoLift.exe` (one file, no Python needed) |
 

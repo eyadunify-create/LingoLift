@@ -12,7 +12,7 @@ from difflib import SequenceMatcher
 
 try:
     from PySide6.QtCore import Qt, QThread, QTimer, Signal
-    from PySide6.QtGui import QFont
+    from PySide6.QtGui import QFont, QIcon
     from PySide6.QtWidgets import (
         QApplication,
         QFrame,
@@ -1066,9 +1066,27 @@ class MainWindow(QMainWindow):
         super().closeEvent(event)
 
 
+def resource_path(*parts):
+    """Path inside the app folder, also when the app runs from a one-file exe."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, *parts)
+
+
+def app_icon():
+    """The window and taskbar icon. Empty if the icon file is not there."""
+    for name in ("icon.ico", "icon.png"):
+        path = resource_path("assets", name)
+        if os.path.exists(path):
+            return QIcon(path)
+    return QIcon()
+
+
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    icon = app_icon()
+    if not icon.isNull():
+        app.setWindowIcon(icon)
     font = QFont("Segoe UI" if sys.platform.startswith("win") else "DejaVu Sans", 10)
     app.setFont(font)
     app.setStyleSheet(APP_QSS)

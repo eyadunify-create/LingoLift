@@ -25,6 +25,13 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if not exist "assets\icon.ico" (
+  echo The file assets\icon.ico is missing. The exe needs it for the icon.
+  echo Unpack the zip again and keep the folder assets next to this file.
+  pause
+  exit /b 1
+)
+
 set START_TIME=%time%
 
 echo Step 1 of 3: installing the needed packages. This needs internet.
@@ -45,6 +52,8 @@ echo A long wait with no new line is normal.
 echo.
 python -m PyInstaller --noconfirm --onefile --windowed ^
   --name LingoLift ^
+  --icon assets\icon.ico ^
+  --add-data "assets\icon.ico;assets" ^
   --hidden-import winsound ^
   app.py
 if errorlevel 1 (
