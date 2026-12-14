@@ -1,0 +1,13 @@
+<resources>
+    <color name="bg">#F7F9FC</color>
+    <color name="card">#FFFFFF</color>
+    <color name="primary">#58CC02</color>
+    <color name="primary_dark">#46A302</color>
+    <color name="blue">#1CB0F6</color>
+    <color name="purple">#CE82FF</color>
+    <color name="orange">#FF9600</color>
+    <color name="red">#FF4B4B</color>
+    <color name="text">#3C3C3C</color>
+    <color name="muted">#777777</color>
+    <color name="border">#E5E5E5</color>
+</resources>

@@ -47,6 +47,13 @@ PURPLE = "#ce82ff"
 ORANGE = "#ff9600"
 RED = "#ff4b4b"
 
+LEVEL_TINTS = {
+    "A1": ("#e8ffd1", "#58cc02"),
+    "A2": ("#ddf4ff", "#1cb0f6"),
+    "B1": ("#f3e8ff", "#a855f7"),
+    "B2": ("#fff0d9", "#ff9600"),
+}
+
 ACCENTS = [
     (GREEN, "#e8ffd1"),
     (BLUE, "#ddf4ff"),
@@ -60,9 +67,9 @@ ACCENTS = [
 
 APP_QSS = """
 QWidget { background: #ffffff; color: #3c3c3c; font-size: 14px; }
-QWidget#page { background: #f7f9fb; }
+QWidget#page { background: #f4f8ff; }
 QLabel { background: transparent; }
-QLabel#h1 { font-size: 32px; font-weight: 800; color: #3c3c3c; }
+QLabel#h1 { font-size: 34px; font-weight: 900; color: #1f2937; }
 QLabel#h2 { font-size: 23px; font-weight: 800; color: #3c3c3c; }
 QLabel#langName { font-size: 18px; font-weight: 800; color: #3c3c3c; }
 QLabel#phrase { font-size: 21px; font-weight: 700; color: #3c3c3c; }
@@ -73,8 +80,24 @@ QLabel#roman { color: #8a8a8a; font-size: 13px; font-style: italic; }
 QLabel#accentSmall { color: #58a700; font-size: 12px; font-weight: 700; }
 QLabel#good { color: #58a700; font-weight: 800; }
 QLabel#bad { color: #ea2b2b; font-weight: 800; }
-QLabel#logo { color: #58cc02; font-size: 24px; font-weight: 900; }
-QLabel#stat { color: #777777; font-size: 13px; font-weight: 700; }
+QLabel#logo { color: #ffffff; font-size: 25px; font-weight: 900; }
+QLabel#heroTitle { color: #ffffff; font-size: 30px; font-weight: 900; }
+QLabel#heroText { color: rgba(255,255,255,0.92); font-size: 14px; font-weight: 600; }
+QLabel#heroChip { color: #ffffff; font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.22);
+                  border: 1px solid rgba(255,255,255,0.45); border-radius: 12px; padding: 5px 12px; }
+QLabel#bannerTitle { color: #ffffff; font-size: 24px; font-weight: 900; }
+QLabel#bannerSmall { color: rgba(255,255,255,0.92); font-size: 12px; font-weight: 700; }
+QLabel#done { color: #ffffff; font-size: 11px; font-weight: 800; background: #58cc02;
+              border-radius: 10px; padding: 3px 9px; }
+QLabel#section { color: #8fa1b8; font-size: 12px; font-weight: 900; }
+QLabel#bubbleSpeaker { color: #1b8fd6; font-size: 12px; font-weight: 900; }
+QLabel#bubbleText { color: #2f4a63; font-size: 16px; font-weight: 700; }
+QLabel#bubbleMeaning { color: #7d93a8; font-size: 12px; }
+QLabel#exampleT { color: #3c3c3c; font-size: 14px; font-weight: 700; }
+QLabel#exampleE { color: #8a8a8a; font-size: 12px; }
+QLabel#practiceQ { color: #2f6b00; font-size: 17px; font-weight: 800; }
+QLabel#stat { color: #2f7d00; font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.94);
+              border-radius: 12px; padding: 5px 12px; }
 QLabel#scoreBig { font-size: 58px; font-weight: 900; color: #58cc02; }
 QLabel#badge { color: #ffffff; font-weight: 800; font-size: 15px; }
 QLabel#chip { color: #777777; font-size: 12px; font-weight: 700; }
@@ -89,28 +112,41 @@ QFrame#card { background: #ffffff; border: 2px solid #e5e5e5; border-radius: 16p
 QFrame#langCard { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
                   border-radius: 16px; }
 QFrame#langCard:hover { border: 2px solid #58cc02; border-bottom: 4px solid #58cc02; }
-QFrame#lessonCard { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
+QFrame#lessonCard { background: #ffffff; border: 2px solid #e8eef7; border-left: 8px solid #58cc02;
                     border-radius: 16px; }
-QFrame#lessonCard:hover { border: 2px solid #1cb0f6; border-bottom: 4px solid #1cb0f6; }
-QFrame#goalCard { background: #fff6d9; border: 2px solid #ffd98a; border-radius: 16px; }
-QFrame#grammarCard { background: #f0f4ff; border: 2px solid #b9ccff; border-radius: 16px; }
-QFrame#topbar { background: #ffffff; border-bottom: 2px solid #e5e5e5; }
+QFrame#lessonCard:hover { background: #fbfdff; border: 2px solid #1cb0f6; border-left: 8px solid #1cb0f6; }
+QFrame#goalCard { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #fff6d9, stop:1 #ffe8b0);
+                  border: 2px solid #ffcf6b; border-radius: 18px; }
+QFrame#grammarCard { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #f1eaff, stop:1 #e3f0ff);
+                     border: 2px solid #c9b6ff; border-radius: 18px; }
+QFrame#dialogCard { background: #eef8ff; border: 2px solid #bfe4ff; border-radius: 14px; }
+QFrame#practiceCard { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #eaffd4, stop:1 #ddf4ff);
+                      border: 2px solid #9fdc5c; border-radius: 18px; }
+QFrame#topbar { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #58cc02, stop:0.45 #14c4a3,
+                                           stop:1 #1cb0f6); border: none; }
+QFrame#hero { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #58cc02, stop:0.5 #14c4a3,
+                                          stop:1 #1cb0f6); border-radius: 22px; }
+QFrame#banner { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #58cc02, stop:1 #1cb0f6);
+               border-radius: 20px; }
 
 QPushButton { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
               border-radius: 12px; padding: 9px 16px; color: #3c3c3c; font-weight: 700; }
 QPushButton:hover { background: #f7f7f7; }
 QPushButton:pressed { padding-top: 12px; padding-bottom: 6px; border-bottom: 1px solid #e5e5e5; }
 QPushButton:disabled { color: #c4c4c4; background: #f7f7f7; border-color: #ededed; }
-QPushButton#primary { background: #58cc02; border: 2px solid #58cc02; border-bottom: 4px solid #46a302;
-                      color: #ffffff; }
-QPushButton#primary:hover { background: #61e002; }
+QPushButton#primary { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6ee014, stop:1 #4fbb00);
+                      border: 2px solid #4fbb00; border-bottom: 4px solid #3f9600; color: #ffffff; }
+QPushButton#primary:hover { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #7cf028,
+                                                        stop:1 #58c800); }
 QPushButton#primary:disabled { background: #e5e5e5; border-color: #e5e5e5; color: #b0b0b0; }
-QPushButton#blue { background: #1cb0f6; border: 2px solid #1cb0f6; border-bottom: 4px solid #1899d6;
-                   color: #ffffff; }
-QPushButton#blue:hover { background: #34bdfa; }
-QPushButton#record { background: #ff4b4b; border: 2px solid #ff4b4b; border-bottom: 4px solid #d33131;
-                     color: #ffffff; }
-QPushButton#record:hover { background: #ff6262; }
+QPushButton#blue { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #45c6ff, stop:1 #159fdd);
+                   border: 2px solid #159fdd; border-bottom: 4px solid #1183b8; color: #ffffff; }
+QPushButton#blue:hover { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #63d2ff,
+                                                     stop:1 #1aaae8); }
+QPushButton#record { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ff7a6b, stop:1 #f0402f);
+                     border: 2px solid #f0402f; border-bottom: 4px solid #c92c1d; color: #ffffff; }
+QPushButton#record:hover { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ff9285,
+                                                        stop:1 #ff503c); }
 QPushButton#ghost { background: transparent; border: none; color: #777777; padding: 6px 8px; }
 QPushButton#ghost:hover { color: #58cc02; background: transparent; }
 QPushButton#seg { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 3px solid #e5e5e5;
@@ -132,7 +168,8 @@ QPushButton#optionDim { text-align: left; padding: 13px 16px; font-size: 15px; b
                         color: #b0b0b0; }
 
 QProgressBar { background: #e5e5e5; border: none; border-radius: 7px; height: 14px; }
-QProgressBar::chunk { background: #58cc02; border-radius: 7px; }
+QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6ee014, stop:0.6 #14c4a3,
+                                                stop:1 #1cb0f6); border-radius: 7px; }
 QScrollArea { border: none; background: transparent; }
 QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
 QScrollBar::handle:vertical { background: #dcdcdc; border-radius: 5px; min-height: 30px; }
@@ -375,8 +412,13 @@ class LangCard(QFrame):
         top.addStretch(1)
         col.addLayout(top)
 
+        color, _light = accent_for(self.code)
+        self.setStyleSheet("QFrame#langCard { border-top: 8px solid %s; }" % color)
+
         done, total = store.language_done(self.code)
         bar = progress_bar()
+        bar.setStyleSheet("QProgressBar { background: #eef1f6; border-radius: 7px; } "
+                          "QProgressBar::chunk { background: %s; border-radius: 7px; }" % color)
         bar.setValue(int(round(100.0 * done / total)) if total else 0)
         col.addWidget(bar)
 
@@ -401,17 +443,30 @@ class HomePage(QWidget):
         outer.setContentsMargins(40, 26, 40, 18)
         outer.setSpacing(16)
 
-        head = QHBoxLayout()
-        titles = QVBoxLayout()
-        titles.setSpacing(4)
-        titles.addWidget(qlabel("Choose a course", "h1"))
-        titles.addWidget(qlabel(
-            "12 languages, levels A1 to B2. 12 lessons in each course: goal, grammar, phrases, and a quiz.",
-            "muted"))
-        head.addLayout(titles)
-        head.addStretch(1)
-        head.addWidget(qbutton("Speech check", "ghost", self.show_voices), 0, Qt.AlignTop)
-        outer.addLayout(head)
+        hero = QFrame()
+        hero.setObjectName("hero")
+        hero_box = QVBoxLayout(hero)
+        hero_box.setContentsMargins(28, 22, 28, 22)
+        hero_box.setSpacing(8)
+        hero_box.addWidget(qlabel("Learn a language, one small lesson at a time", "heroTitle"))
+        hero_box.addWidget(qlabel(
+            "12 languages · levels A1 to B2 · a goal and a grammar note in every lesson", "heroText"))
+        chips = QHBoxLayout()
+        chips.setSpacing(8)
+        for text in ("720 phrases", "144 lessons", "Natural voice", "Quizzes"):
+            chips.addWidget(qlabel(text, "heroChip"))
+        chips.addStretch(1)
+        speech_btn = qbutton("Speech check", "ghost", self.show_voices)
+        speech_btn.setStyleSheet("QPushButton#ghost { color: #ffffff; font-weight: 800; }"
+                                 "QPushButton#ghost:hover { color: #eaffd6; }")
+        chips.addWidget(speech_btn)
+        hero_box.addLayout(chips)
+        outer.addWidget(hero)
+
+        pick = QHBoxLayout()
+        pick.addWidget(qlabel("Choose a course", "h2"))
+        pick.addStretch(1)
+        outer.addLayout(pick)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -500,6 +555,9 @@ class LessonCard(QFrame):
         self.setAttribute(Qt.WA_Hover, True)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
 
+        color, light = accent_for(lang["code"])
+        self.setStyleSheet("QFrame#lessonCard { border-left: 8px solid %s; }" % color)
+
         row = QHBoxLayout(self)
         row.setContentsMargins(18, 14, 18, 14)
         row.setSpacing(14)
@@ -507,7 +565,6 @@ class LessonCard(QFrame):
         number = qlabel(lesson_number(lesson["title"]) or str(index + 1), "badge")
         number.setFixedSize(44, 44)
         number.setAlignment(Qt.AlignCenter)
-        color, _light = accent_for(lang["code"])
         number.setStyleSheet(
             "background: %s; color: #ffffff; border-radius: 22px; font-weight: 800; font-size: 17px;" % color)
         row.addWidget(number)
@@ -527,8 +584,16 @@ class LessonCard(QFrame):
         bar = progress_bar()
         bar.setFixedHeight(10)
         bar.setValue(int(round(100.0 * done / total)) if total else 0)
+        bar.setStyleSheet("QProgressBar { background: #eef1f6; border-radius: 5px; } "
+                          "QProgressBar::chunk { background: %s; border-radius: 5px; }" % color)
         col.addWidget(bar)
-        col.addWidget(qlabel("%d of %d learned" % (done, total), "small"))
+        line = QHBoxLayout()
+        line.setSpacing(8)
+        line.addWidget(qlabel("%d of %d learned" % (done, total), "small"))
+        if total and done == total:
+            line.addWidget(qlabel("Done", "done"))
+        line.addStretch(1)
+        col.addLayout(line)
         row.addLayout(col, 1)
 
         button = qbutton("Open", "primary", lambda: self.clicked.emit(self.index))
@@ -686,6 +751,13 @@ class LessonView(QWidget):
         goal_box.addWidget(goal)
         self.body_layout.addWidget(goal_card)
 
+        dialog = lesson.get("dialog") or []
+        if dialog:
+            self.body_layout.addWidget(qlabel("DIALOGUE", "section"))
+            for line in dialog:
+                self.body_layout.addWidget(self.build_bubble(line))
+
+        self.body_layout.addWidget(qlabel("WORDS AND PHRASES", "section"))
         offsets = L.lesson_offsets(self.lang, self.level)
         start = offsets[self.index]
         for pos, phrase in enumerate(lesson["items"]):
@@ -697,9 +769,27 @@ class LessonView(QWidget):
         gbox.setContentsMargins(18, 14, 18, 14)
         gbox.setSpacing(6)
         gbox.addWidget(qlabel("GRAMMAR", "goalLabel"))
-        gbox.addWidget(qlabel("Grammar note", "grammarTitle"))
+        gbox.addWidget(qlabel(lesson.get("grammar_title", "Grammar note"), "grammarTitle"))
         gbox.addWidget(qlabel(lesson["grammar"], "grammarText", wrap=True))
+        examples = lesson.get("examples") or []
+        if examples:
+            gbox.addSpacing(4)
+            gbox.addWidget(qlabel("EXAMPLES", "goalLabel"))
+            for example in examples:
+                line = QHBoxLayout()
+                line.setSpacing(10)
+                target = qlabel(example["t"], "exampleT")
+                target.setWordWrap(True)
+                line.addWidget(target, 1)
+                line.addWidget(qlabel(example["en"], "exampleE"), 0, Qt.AlignVCenter)
+                holder = QWidget()
+                holder.setLayout(line)
+                gbox.addWidget(holder)
         self.body_layout.addWidget(grammar_card)
+
+        practice = self.build_practice(lesson)
+        if practice is not None:
+            self.body_layout.addWidget(practice)
         self.body_layout.addStretch(1)
 
         self.back_btn.setEnabled(self.index > 0)
@@ -710,6 +800,9 @@ class LessonView(QWidget):
         card = QFrame()
         card.setObjectName("card")
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+        color, light = accent_for(self.lang["code"])
+        card.setStyleSheet(
+            "QFrame#card { border: 2px solid #e8eef7; border-left: 6px solid %s; border-radius: 16px; }" % color)
         row = QHBoxLayout(card)
         row.setContentsMargins(18, 13, 14, 13)
         row.setSpacing(14)
@@ -757,6 +850,58 @@ class LessonView(QWidget):
         actions.addWidget(known)
         row.addLayout(actions)
         row.setAlignment(actions, Qt.AlignVCenter)
+        return card
+
+    def build_bubble(self, line):
+        card = QFrame()
+        card.setObjectName("dialogCard")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(16, 10, 16, 10)
+        box.setSpacing(2)
+        box.addWidget(qlabel(line.get("s", ""), "bubbleSpeaker"))
+        text = qlabel(line["t"], "bubbleText", wrap=True)
+        if is_rtl(self.lang):
+            text.setAlignment(Qt.AlignRight)
+        box.addWidget(text)
+        if line.get("en"):
+            box.addWidget(qlabel(line["en"], "bubbleMeaning"))
+        play = qbutton("Play", "ghost", lambda: self.speak(line["t"], False))
+        box.addWidget(play, 0, Qt.AlignLeft)
+        return card
+
+    def build_practice(self, lesson):
+        """A small fill the gap task, made from a phrase of the lesson."""
+        phrase = None
+        for item in lesson["items"]:
+            words = item["t"].split()
+            if len(words) >= 3:
+                phrase = item
+                break
+        if phrase is None:
+            return None
+        words = phrase["t"].split()
+        answer = words[-1]
+        shown = " ".join(words[:-1]) + " ___"
+
+        card = QFrame()
+        card.setObjectName("practiceCard")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(18, 14, 18, 14)
+        box.setSpacing(6)
+        box.addWidget(qlabel("PRACTICE - COMPLETE THE SENTENCE", "goalLabel"))
+        box.addWidget(qlabel(shown, "practiceQ", wrap=True))
+        box.addWidget(qlabel("Meaning: " + phrase["en"], "grammarText", wrap=True))
+        result = qlabel("", "exampleT")
+        result.setVisible(False)
+
+        def reveal():
+            result.setText("Answer: " + answer)
+            result.setVisible(True)
+
+        button = qbutton("Show answer", "primary", reveal)
+        button.setMinimumWidth(150)
+        box.addWidget(button, 0, Qt.AlignLeft)
+        box.addWidget(result)
         return card
 
     def speak(self, text, slow):
@@ -861,14 +1006,19 @@ class GrammarView(QWidget):
             if widget:
                 widget.setParent(None)
                 widget.deleteLater()
-        for note in L.get_grammar(lang, level):
+        for lesson in L.get_lessons(lang, level):
             card = QFrame()
             card.setObjectName("grammarCard")
             inner = QVBoxLayout(card)
             inner.setContentsMargins(18, 14, 18, 14)
             inner.setSpacing(6)
-            inner.addWidget(qlabel(note["title"], "grammarTitle"))
-            inner.addWidget(qlabel(note["text"], "grammarText", wrap=True))
+            inner.addWidget(qlabel(lesson["title"], "grammarTitle"))
+            if lesson.get("grammar_title"):
+                inner.addWidget(qlabel(lesson["grammar_title"], "goalLabel"))
+            inner.addWidget(qlabel(lesson["grammar"], "grammarText", wrap=True))
+            for example in lesson.get("examples") or []:
+                inner.addWidget(qlabel("\u2022 " + example["t"], "exampleT"))
+                inner.addWidget(qlabel("   " + example["en"], "exampleE"))
             self.list_layout.insertWidget(self.list_layout.count() - 1, card)
 
 
@@ -1367,21 +1517,28 @@ class StudyPage(QWidget):
         outer.setContentsMargins(30, 22, 30, 18)
         outer.setSpacing(14)
 
-        head = QHBoxLayout()
+        self.banner = QFrame()
+        self.banner.setObjectName("banner")
+        head = QHBoxLayout(self.banner)
+        head.setContentsMargins(14, 14, 20, 14)
         head.setSpacing(12)
-        head.addWidget(qbutton("< Courses", "ghost", self.window.go_home))
+        back = qbutton("< Courses", "ghost", self.window.go_home)
+        back.setStyleSheet("QPushButton#ghost { color: #ffffff; font-weight: 800; }"
+                           "QPushButton#ghost:hover { color: #eaffd6; }")
+        head.addWidget(back)
         self.badge = qlabel("DE", "badge")
         self.badge.setFixedSize(40, 40)
         self.badge.setAlignment(Qt.AlignCenter)
         head.addWidget(self.badge)
-        self.name = qlabel("", "h2")
+        self.name = qlabel("", "bannerTitle")
         head.addWidget(self.name)
         head.addStretch(1)
-        self.best_label = qlabel("", "stat")
+        self.best_label = qlabel("", "bannerSmall")
         head.addWidget(self.best_label)
-        outer.addLayout(head)
+        outer.addWidget(self.banner)
 
         self.progress = progress_bar()
+        self.progress.setFixedHeight(10)
         outer.addWidget(self.progress)
 
         bar = QHBoxLayout()
@@ -1391,6 +1548,10 @@ class StudyPage(QWidget):
             button = qbutton(level, "seg", lambda lv=level: self.set_level(lv))
             button.setCheckable(True)
             button.setMinimumWidth(58)
+            tint, strong = LEVEL_TINTS[level]
+            button.setStyleSheet(
+                "QPushButton#seg:checked { background: %s; border: 2px solid %s; border-bottom: 3px solid %s;"
+                " color: %s; }" % (tint, strong, strong, strong))
             self.level_buttons.append(button)
             bar.addWidget(button)
         bar.addSpacing(20)
@@ -1427,8 +1588,11 @@ class StudyPage(QWidget):
         self.mode = "lessons"
         self.badge.setText(self.lang["code"].upper())
         color, _light = accent_for(self.lang["code"])
+        self.banner.setStyleSheet(
+            "QFrame#banner { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 %s,"
+            " stop:1 #14c4a3); border-radius: 20px; }" % color)
         self.badge.setStyleSheet(
-            "background: %s; color: #ffffff; border-radius: 12px; font-weight: 800; font-size: 14px;" % color)
+            "background: #ffffff; color: %s; border-radius: 12px; font-weight: 900; font-size: 15px;" % color)
         self.name.setText(self.lang["name"])
         self.sync_buttons()
         self.refresh_views()
@@ -1501,7 +1665,7 @@ class MainWindow(QMainWindow):
         self.xp_label = qlabel("", "stat")
         self.streak_label = qlabel("", "stat")
         top.addWidget(self.xp_label)
-        top.addSpacing(14)
+        top.addSpacing(8)
         top.addWidget(self.streak_label)
         outer.addWidget(topbar)
 
@@ -1517,7 +1681,7 @@ class MainWindow(QMainWindow):
         self.refresh_stats()
 
     def refresh_stats(self):
-        self.xp_label.setText("%d XP" % self.store.xp)
+        self.xp_label.setText("\u26a1 %d XP" % self.store.xp)
         self.streak_label.setText("%d day streak" % self.store.streak)
 
     def open_language(self, code):

@@ -1,0 +1,67 @@
+name: Build Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.7
+
+      - name: Generate signing key (if not provided)
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            keytool -genkeypair -v \
+              -keystore /tmp/release.jks \
+              -alias lingolift \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass changeit -keypass changeit \
+              -dname "CN=LingoLift, OU=Dev, O=LingoLift, L=City, ST=State, C=US"
+            base64 -w0 /tmp/release.jks > /tmp/keystore.b64
+            echo "ANDROID_KEYSTORE_PATH=/tmp/release.jks" >> $GITHUB_ENV
+            echo "ANDROID_KEYSTORE_PASSWORD=changeit" >> $GITHUB_ENV
+            echo "ANDROID_KEY_ALIAS=lingolift" >> $GITHUB_ENV
+            echo "ANDROID_KEY_PASSWORD=changeit" >> $GITHUB_ENV
+            echo "GENERATED_KEY=1" >> $GITHUB_ENV
+          else
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/release.jks
+            echo "ANDROID_KEYSTORE_PATH=/tmp/release.jks" >> $GITHUB_ENV
+            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> $GITHUB_ENV
+            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> $GITHUB_ENV
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> $GITHUB_ENV
+          fi
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+      - name: Build release APK
+        working-directory: android
+        run: gradle assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingolift-android-apk
+          path: android/app/build/outputs/apk/release/*.apk
+
+      - name: Upload generated keystore
+        if: env.GENERATED_KEY == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingolift-keystore
+          path: /tmp/keystore.b64
