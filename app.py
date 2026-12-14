@@ -1,8 +1,8 @@
 """LingoLift - a small desktop app to learn languages on Windows.
 
-Study words and phrases, read the grammar notes, listen to a natural voice,
-practise speaking, and take quizzes.
-12 languages, levels A1, A2 and B1. Progress is saved on this computer.
+A course, not a word list. Each level has lessons. Each lesson has a goal,
+a grammar note, phrases, and a quiz.
+12 languages, levels A1 to B2. Progress is saved on this computer.
 """
 
 import json
@@ -42,7 +42,6 @@ import speech
 APP_NAME = "LingoLift"
 
 GREEN = "#58cc02"
-GREEN_DARK = "#46a302"
 BLUE = "#1cb0f6"
 PURPLE = "#ce82ff"
 ORANGE = "#ff9600"
@@ -79,6 +78,9 @@ QLabel#stat { color: #777777; font-size: 13px; font-weight: 700; }
 QLabel#scoreBig { font-size: 58px; font-weight: 900; color: #58cc02; }
 QLabel#badge { color: #ffffff; font-weight: 800; font-size: 15px; }
 QLabel#chip { color: #777777; font-size: 12px; font-weight: 700; }
+QLabel#lessonTitle { font-size: 17px; font-weight: 800; color: #3c3c3c; }
+QLabel#goal { font-size: 15px; font-weight: 700; color: #3c3c3c; }
+QLabel#goalLabel { font-size: 12px; font-weight: 800; color: #a06a00; }
 QLabel#grammarTitle { font-size: 16px; font-weight: 800; color: #3c3c3c; }
 QLabel#grammarText { font-size: 14px; color: #555555; }
 QLabel#banner { color: #58a700; font-weight: 800; }
@@ -87,7 +89,11 @@ QFrame#card { background: #ffffff; border: 2px solid #e5e5e5; border-radius: 16p
 QFrame#langCard { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
                   border-radius: 16px; }
 QFrame#langCard:hover { border: 2px solid #58cc02; border-bottom: 4px solid #58cc02; }
-QFrame#grammarCard { background: #fffaf0; border: 2px solid #ffd98a; border-radius: 16px; }
+QFrame#lessonCard { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
+                    border-radius: 16px; }
+QFrame#lessonCard:hover { border: 2px solid #1cb0f6; border-bottom: 4px solid #1cb0f6; }
+QFrame#goalCard { background: #fff6d9; border: 2px solid #ffd98a; border-radius: 16px; }
+QFrame#grammarCard { background: #f0f4ff; border: 2px solid #b9ccff; border-radius: 16px; }
 QFrame#topbar { background: #ffffff; border-bottom: 2px solid #e5e5e5; }
 
 QPushButton { background: #ffffff; border: 2px solid #e5e5e5; border-bottom: 4px solid #e5e5e5;
@@ -230,10 +236,11 @@ class Store:
             self.save()
 
     def language_done(self, code):
+        lang = L.get_language(code)
         total = 0
         done = 0
         for level in L.LEVELS:
-            total += len(L.get_items(L.get_language(code), level))
+            total += len(L.get_items(lang, level))
             done += len(self.learned(code, level))
         return done, total
 
@@ -277,7 +284,7 @@ def accent_for(code):
 
 
 def round_badge(code, size=48, radius=None):
-    color, light = accent_for(code)
+    color, _light = accent_for(code)
     label = qlabel(code.upper(), "badge")
     label.setFixedSize(size, size)
     label.setAlignment(Qt.AlignCenter)
@@ -299,6 +306,14 @@ def progress_bar():
 
 def is_rtl(lang):
     return lang is not None and lang.get("code") == "ar"
+
+
+def lesson_number(title):
+    """'Lesson 2 - At the café' -> '2'."""
+    if "-" in title:
+        head = title.split("-", 1)[0]
+        return head.split()[-1] if head.split() else ""
+    return ""
 
 
 def try_speak(text, lang_code, slow=False):
@@ -343,7 +358,7 @@ class LangCard(QFrame):
         self.setCursor(Qt.PointingHandCursor)
         self.setAttribute(Qt.WA_Hover, True)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.setMinimumHeight(148)
+        self.setMinimumHeight(150)
 
         col = QVBoxLayout(self)
         col.setContentsMargins(18, 16, 18, 16)
@@ -355,8 +370,7 @@ class LangCard(QFrame):
         names = QVBoxLayout()
         names.setSpacing(0)
         names.addWidget(qlabel(lang["name"], "langName"))
-        names.addWidget(qlabel("%d phrases · 3 levels" % sum(
-            len(lv["items"]) for lv in lang["levels"].values()), "chip"))
+        names.addWidget(qlabel("%d levels · 12 lessons" % len(L.LEVELS), "chip"))
         top.addLayout(names)
         top.addStretch(1)
         col.addLayout(top)
@@ -390,9 +404,10 @@ class HomePage(QWidget):
         head = QHBoxLayout()
         titles = QVBoxLayout()
         titles.setSpacing(4)
-        titles.addWidget(qlabel("Choose a language", "h1"))
+        titles.addWidget(qlabel("Choose a course", "h1"))
         titles.addWidget(qlabel(
-            "12 languages. Learn words, read the grammar, speak, and take quizzes.", "muted"))
+            "12 languages, levels A1 to B2. 12 lessons in each course: goal, grammar, phrases, and a quiz.",
+            "muted"))
         head.addLayout(titles)
         head.addStretch(1)
         head.addWidget(qbutton("Speech check", "ghost", self.show_voices), 0, Qt.AlignTop)
@@ -471,10 +486,66 @@ class HomePage(QWidget):
         box.exec()
 
 
-# ------------------------------------------------------------------ learn view
+# ----------------------------------------------------------------- lesson path
 
 
-class LearnView(QWidget):
+class LessonCard(QFrame):
+    clicked = Signal(int)
+
+    def __init__(self, lang, level, index, lesson, store):
+        super().__init__()
+        self.index = index
+        self.setObjectName("lessonCard")
+        self.setCursor(Qt.PointingHandCursor)
+        self.setAttribute(Qt.WA_Hover, True)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+
+        row = QHBoxLayout(self)
+        row.setContentsMargins(18, 14, 18, 14)
+        row.setSpacing(14)
+
+        number = qlabel(lesson_number(lesson["title"]) or str(index + 1), "badge")
+        number.setFixedSize(44, 44)
+        number.setAlignment(Qt.AlignCenter)
+        color, _light = accent_for(lang["code"])
+        number.setStyleSheet(
+            "background: %s; color: #ffffff; border-radius: 22px; font-weight: 800; font-size: 17px;" % color)
+        row.addWidget(number)
+
+        col = QVBoxLayout()
+        col.setSpacing(3)
+        title = lesson["title"].split("-", 1)[-1].strip() if "-" in lesson["title"] else lesson["title"]
+        col.addWidget(qlabel(title, "lessonTitle"))
+        goal = qlabel("Goal: " + lesson["goal"], "small", wrap=True)
+        col.addWidget(goal)
+
+        offsets = L.lesson_offsets(lang, level)
+        start = offsets[index]
+        marks = store.learned(lang["code"], level)
+        done = sum(1 for i in range(start, start + len(lesson["items"])) if i in marks)
+        total = len(lesson["items"])
+        bar = progress_bar()
+        bar.setFixedHeight(10)
+        bar.setValue(int(round(100.0 * done / total)) if total else 0)
+        col.addWidget(bar)
+        col.addWidget(qlabel("%d of %d learned" % (done, total), "small"))
+        row.addLayout(col, 1)
+
+        button = qbutton("Open", "primary", lambda: self.clicked.emit(self.index))
+        button.setMinimumWidth(90)
+        row.addWidget(button, 0, Qt.AlignVCenter)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.clicked.emit(self.index)
+        super().mousePressEvent(event)
+
+
+class LessonPathView(QWidget):
+    """The list of lessons for one level."""
+
+    open_lesson = Signal(int)
+
     def __init__(self, window):
         super().__init__()
         self.window = window
@@ -486,20 +557,15 @@ class LearnView(QWidget):
         outer.setSpacing(10)
 
         head = QHBoxLayout()
-        self.level_title = qlabel("", "h2")
-        self.count = qlabel("", "muted")
-        head.addWidget(self.level_title)
+        self.title = qlabel("", "h2")
+        head.addWidget(self.title)
         head.addStretch(1)
+        self.count = qlabel("", "muted")
         head.addWidget(self.count)
         outer.addLayout(head)
 
-        self.hint = qlabel(
-            "Press Listen to hear the phrase. Press Listen slowly to hear it at half speed. "
-            "Mark a phrase as known when you can say it.",
-            "small",
-            wrap=True,
-        )
-        outer.addWidget(self.hint)
+        self.desc = qlabel("", "small", wrap=True)
+        outer.addWidget(self.desc)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -516,7 +582,6 @@ class LearnView(QWidget):
     def load(self, lang, level):
         self.lang = lang
         self.level = level
-        self.level_title.setText("%s - %s" % (level, lang["levels"][level]["title"]))
         self.rebuild()
 
     def rebuild(self):
@@ -527,9 +592,119 @@ class LearnView(QWidget):
                 widget.setParent(None)
                 widget.deleteLater()
 
-        for index, phrase in enumerate(L.get_items(self.lang, self.level)):
-            self.list_layout.insertWidget(self.list_layout.count() - 1, self.build_card(index, phrase))
-        self.update_count()
+        level = L.get_level(self.lang, self.level)
+        self.title.setText("%s %s - %s" % (self.level, self.lang["name"], level["title"]))
+        self.desc.setText(level["desc"] + "  Follow the lessons in order. Each lesson has a goal, a grammar note, and a short quiz.")
+        lessons = L.get_lessons(self.lang, self.level)
+        offsets = L.lesson_offsets(self.lang, self.level)
+        marks = self.window.store.learned(self.lang["code"], self.level)
+        learned = sum(1 for i in range(len(L.get_items(self.lang, self.level))) if i in marks)
+        self.count.setText("%d of %d learned" % (learned, len(L.get_items(self.lang, self.level))))
+
+        for index, lesson in enumerate(lessons):
+            card = LessonCard(self.lang, self.level, index, lesson, self.window.store)
+            card.clicked.connect(self.open_lesson.emit)
+            self.list_layout.insertWidget(self.list_layout.count() - 1, card)
+        del offsets
+
+
+class LessonView(QWidget):
+    """One lesson: goal, phrases, grammar, and a quiz button."""
+
+    def __init__(self, window):
+        super().__init__()
+        self.window = window
+        self.lang = None
+        self.level = "A1"
+        self.index = 0
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(10)
+
+        head = QHBoxLayout()
+        head.setSpacing(10)
+        head.addWidget(qbutton("< All lessons", "ghost",
+                               lambda: self.window.study.learn.show_path()))
+        head.addStretch(1)
+        self.counter = qlabel("", "muted")
+        head.addWidget(self.counter)
+        outer.addLayout(head)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        body = QWidget()
+        body.setObjectName("page")
+        self.body_layout = QVBoxLayout(body)
+        self.body_layout.setContentsMargins(0, 0, 0, 10)
+        self.body_layout.setSpacing(10)
+        scroll.setWidget(body)
+        outer.addWidget(scroll, 1)
+
+        bottom = QHBoxLayout()
+        bottom.setSpacing(10)
+        self.back_btn = qbutton("< Previous lesson", None, lambda: self.step(-1))
+        self.next_btn = qbutton("Next lesson >", None, lambda: self.step(1))
+        self.quiz_btn = qbutton("Practise this lesson", "primary", self.practise)
+        self.quiz_btn.setMinimumWidth(180)
+        bottom.addWidget(self.back_btn)
+        bottom.addStretch(1)
+        bottom.addWidget(self.quiz_btn)
+        bottom.addWidget(self.next_btn)
+        outer.addLayout(bottom)
+
+    def load(self, lang, level, index):
+        self.lang = lang
+        self.level = level
+        self.index = index
+        self.rebuild()
+
+    def rebuild(self):
+        while self.body_layout.count():
+            item = self.body_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.setParent(None)
+                widget.deleteLater()
+
+        lesson = L.get_lesson(self.lang, self.level, self.index)
+        total = len(L.get_lessons(self.lang, self.level))
+        self.counter.setText("Lesson %d of %d · Level %s" % (self.index + 1, total, self.level))
+
+        title = qlabel(lesson["title"], "h2")
+        title.setWordWrap(True)
+        self.body_layout.addWidget(title)
+
+        goal_card = QFrame()
+        goal_card.setObjectName("goalCard")
+        goal_box = QVBoxLayout(goal_card)
+        goal_box.setContentsMargins(18, 12, 18, 12)
+        goal_box.setSpacing(2)
+        goal_box.addWidget(qlabel("IN THIS LESSON YOU CAN", "goalLabel"))
+        goal = qlabel(lesson["goal"], "goal", wrap=True)
+        goal_box.addWidget(goal)
+        self.body_layout.addWidget(goal_card)
+
+        offsets = L.lesson_offsets(self.lang, self.level)
+        start = offsets[self.index]
+        for pos, phrase in enumerate(lesson["items"]):
+            self.body_layout.addWidget(self.build_card(start + pos, phrase))
+
+        grammar_card = QFrame()
+        grammar_card.setObjectName("grammarCard")
+        gbox = QVBoxLayout(grammar_card)
+        gbox.setContentsMargins(18, 14, 18, 14)
+        gbox.setSpacing(6)
+        gbox.addWidget(qlabel("GRAMMAR", "goalLabel"))
+        gbox.addWidget(qlabel("Grammar note", "grammarTitle"))
+        gbox.addWidget(qlabel(lesson["grammar"], "grammarText", wrap=True))
+        self.body_layout.addWidget(grammar_card)
+        self.body_layout.addStretch(1)
+
+        self.back_btn.setEnabled(self.index > 0)
+        last = self.index >= total - 1
+        self.next_btn.setText("Back to lessons" if last else "Next lesson >")
 
     def build_card(self, index, phrase):
         card = QFrame()
@@ -575,25 +750,73 @@ class LearnView(QWidget):
             button.setText("Known" if is_known else "Mark known")
             button.setObjectName("blue" if is_known else "")
             restyle(button)
-            self.update_count()
             self.window.refresh_stats()
             self.window.study.refresh_progress()
 
         known.clicked.connect(lambda *_: toggle())
         actions.addWidget(known)
-
         row.addLayout(actions)
         row.setAlignment(actions, Qt.AlignVCenter)
         return card
 
     def speak(self, text, slow):
         if not try_speak(text, self.lang["speech"], slow):
-            self.hint.setText("No speech engine found. Text to speech works on Windows.")
+            self.counter.setText("No speech engine found. Text to speech works on Windows.")
 
-    def update_count(self):
-        total = len(L.get_items(self.lang, self.level))
-        learned = len(self.window.store.learned(self.lang["code"], self.level))
-        self.count.setText("%d of %d learned" % (learned, total))
+    def step(self, delta):
+        total = len(L.get_lessons(self.lang, self.level))
+        new_index = self.index + delta
+        if new_index >= total:
+            self.window.study.learn.show_path()
+            return
+        if new_index >= 0:
+            self.index = new_index
+            self.rebuild()
+
+    def practise(self):
+        lesson = L.get_lesson(self.lang, self.level, self.index)
+        self.window.study.start_lesson_quiz(self.index, lesson)
+
+
+class LearnView(QWidget):
+    """Holds the lesson path and one open lesson."""
+
+    def __init__(self, window):
+        super().__init__()
+        self.window = window
+        self.lang = None
+        self.level = "A1"
+
+        self.path = LessonPathView(window)
+        self.path.open_lesson.connect(self.open_lesson)
+        self.lesson = LessonView(window)
+        self.stack = QStackedWidget()
+        self.stack.addWidget(self.path)
+        self.stack.addWidget(self.lesson)
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.addWidget(self.stack)
+
+    def load(self, lang, level):
+        self.lang = lang
+        self.level = level
+        self.path.load(lang, level)
+        self.show_path()
+
+    def show_path(self):
+        if self.lang is None:
+            return
+        self.path.rebuild()
+        self.stack.setCurrentWidget(self.path)
+        self.window.study.refresh_progress()
+
+    def open_lesson(self, index):
+        self.lesson.load(self.lang, self.level, index)
+        self.stack.setCurrentWidget(self.lesson)
+
+    def refresh_progress(self):
+        self.path.rebuild()
 
 
 # ---------------------------------------------------------------- grammar view
@@ -613,7 +836,7 @@ class GrammarView(QWidget):
         self.title = qlabel("", "h2")
         outer.addWidget(self.title)
         outer.addWidget(qlabel(
-            "Short notes for this level. Read one note, then use it in the Learn tab.",
+            "The grammar note of each lesson in this level. Read one note, then use it in the lesson.",
             "small", wrap=True))
 
         scroll = QScrollArea()
@@ -638,19 +861,14 @@ class GrammarView(QWidget):
             if widget:
                 widget.setParent(None)
                 widget.deleteLater()
-        notes = L.get_grammar(lang, level)
-        if not notes:
-            self.list_layout.insertWidget(0, qlabel("No notes for this level.", "muted"))
-            return
-        for note in notes:
+        for note in L.get_grammar(lang, level):
             card = QFrame()
             card.setObjectName("grammarCard")
             inner = QVBoxLayout(card)
             inner.setContentsMargins(18, 14, 18, 14)
             inner.setSpacing(6)
             inner.addWidget(qlabel(note["title"], "grammarTitle"))
-            text = qlabel(note["text"], "grammarText", wrap=True)
-            inner.addWidget(text)
+            inner.addWidget(qlabel(note["text"], "grammarText", wrap=True))
             self.list_layout.insertWidget(self.list_layout.count() - 1, card)
 
 
@@ -765,10 +983,7 @@ class SpeakView(QWidget):
         phrase = items[self.index]
         self.prompt.setText("Say this phrase in %s:" % self.lang["name"])
         self.phrase.setText(phrase["t"])
-        if is_rtl(self.lang):
-            self.phrase.setAlignment(Qt.AlignRight)
-        else:
-            self.phrase.setAlignment(Qt.AlignLeft)
+        self.phrase.setAlignment(Qt.AlignRight if is_rtl(self.lang) else Qt.AlignLeft)
         self.roman.setText(phrase.get("ro", ""))
         self.roman.setVisible(bool(phrase.get("ro")))
         self.meaning.setText('It means: "%s"' % phrase["en"])
@@ -878,6 +1093,8 @@ class QuizView(QWidget):
         self.window = window
         self.lang = None
         self.level = "A1"
+        self.items = []
+        self.title = ""
         self.questions = []
         self.number = 0
         self.correct = 0
@@ -897,10 +1114,13 @@ class QuizView(QWidget):
         layout.setSpacing(12)
 
         top = QHBoxLayout()
+        self.scope = qlabel("", "muted")
+        top.addWidget(self.scope)
+        top.addStretch(1)
         self.counter = qlabel("", "muted")
         self.score_label = qlabel("", "muted")
         top.addWidget(self.counter)
-        top.addStretch(1)
+        top.addSpacing(12)
         top.addWidget(self.score_label)
         layout.addLayout(top)
 
@@ -958,21 +1178,28 @@ class QuizView(QWidget):
         row = QHBoxLayout()
         row.addStretch(1)
         again = qbutton("Try again", "primary", self.build)
-        again.setMinimumWidth(150)
+        again.setMinimumWidth(140)
+        back = qbutton("Back to lessons", None,
+                       lambda: self.window.study.learn.show_path())
         row.addWidget(again)
+        row.addWidget(back)
         row.addStretch(1)
         rlayout.addLayout(row)
         rlayout.addStretch(2)
         self.pages.addWidget(result)
 
     # ---- quiz building
-    def load(self, lang, level):
+    def load(self, lang, level, items=None, title=""):
         self.lang = lang
         self.level = level
+        self.items = list(items) if items else L.get_items(lang, level)
+        self.title = title
         self.build()
 
     def build(self):
-        items = L.get_items(self.lang, self.level)
+        items = self.items
+        if not items:
+            return
         order = list(enumerate(items))
         random.shuffle(order)
         self.questions = []
@@ -980,6 +1207,8 @@ class QuizView(QWidget):
         for step, (index, phrase) in enumerate(order):
             kind = kinds[step % len(kinds)]
             others = [it for i, it in enumerate(items) if i != index]
+            if not others:
+                continue
             random.shuffle(others)
             if kind == "target":
                 correct = phrase["t"]
@@ -998,6 +1227,7 @@ class QuizView(QWidget):
         self.number = 0
         self.correct = 0
         self.pages.setCurrentIndex(0)
+        self.scope.setText(self.title or "All phrases of %s %s" % (self.lang["name"], self.level))
         self.show_question()
 
     def show_question(self):
@@ -1122,7 +1352,7 @@ class QuizView(QWidget):
 # ------------------------------------------------------------------ study page
 
 
-MODES = (("learn", "Learn"), ("grammar", "Grammar"), ("speak", "Speak"), ("quiz", "Quiz"))
+MODES = (("lessons", "Lessons"), ("grammar", "Grammar"), ("speak", "Speak"), ("quiz", "Quiz"))
 
 
 class StudyPage(QWidget):
@@ -1131,7 +1361,7 @@ class StudyPage(QWidget):
         self.window = window
         self.lang = L.LANGUAGES[0]
         self.level = "A1"
-        self.mode = "learn"
+        self.mode = "lessons"
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(30, 22, 30, 18)
@@ -1139,7 +1369,7 @@ class StudyPage(QWidget):
 
         head = QHBoxLayout()
         head.setSpacing(12)
-        head.addWidget(qbutton("< Languages", "ghost", self.window.go_home))
+        head.addWidget(qbutton("< Courses", "ghost", self.window.go_home))
         self.badge = qlabel("DE", "badge")
         self.badge.setFixedSize(40, 40)
         self.badge.setAlignment(Qt.AlignCenter)
@@ -1168,7 +1398,7 @@ class StudyPage(QWidget):
         for mode, title in MODES:
             button = qbutton(title, "seg", lambda m=mode: self.set_mode(m))
             button.setCheckable(True)
-            button.setMinimumWidth(84)
+            button.setMinimumWidth(88)
             self.mode_buttons.append(button)
             bar.addWidget(button)
         bar.addStretch(1)
@@ -1185,7 +1415,7 @@ class StudyPage(QWidget):
 
     def view_for(self, mode):
         return {
-            "learn": self.learn,
+            "lessons": self.learn,
             "grammar": self.grammar,
             "speak": self.speak_view,
             "quiz": self.quiz,
@@ -1194,7 +1424,7 @@ class StudyPage(QWidget):
     def load(self, code):
         self.lang = L.get_language(code)
         self.level = "A1"
-        self.mode = "learn"
+        self.mode = "lessons"
         self.badge.setText(self.lang["code"].upper())
         color, _light = accent_for(self.lang["code"])
         self.badge.setStyleSheet(
@@ -1236,6 +1466,12 @@ class StudyPage(QWidget):
         speech.stop_speaking()
         self.content.setCurrentWidget(self.view_for(mode))
         self.refresh_progress()
+
+    def start_lesson_quiz(self, index, lesson):
+        self.mode = "quiz"
+        self.sync_buttons()
+        self.quiz.load(self.lang, self.level, items=lesson["items"], title=lesson["title"])
+        self.content.setCurrentWidget(self.quiz)
 
 
 # ----------------------------------------------------------------------- window

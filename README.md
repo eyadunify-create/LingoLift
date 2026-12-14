@@ -1,39 +1,55 @@
 # LingoLift
 
-A small language learning app for Windows. No website, no browser.
+A small language course for Windows. No website, no browser.
 
-Learn words and phrases, read short grammar notes, listen to a natural voice,
-practise speaking, and take quizzes.
+LingoLift works like a textbook: every level has lessons, and every lesson has a
+goal, phrases, a grammar note, and a short quiz.
 
-12 languages, 3 levels for each, 10 phrases in each level (360 phrases) and
-3 grammar notes in each level (108 notes):
+12 languages, levels **A1, A2, B1 and B2**. Each course has 12 lessons with 5
+phrases: 60 phrases and 12 grammar notes for each language (720 phrases and 144
+grammar notes in all).
 
 | Language | Levels | Reading aid |
 | --- | --- | --- |
-| German | A1, A2, B1 | |
-| Spanish | A1, A2, B1 | |
-| French | A1, A2, B1 | |
-| Italian | A1, A2, B1 | |
-| Portuguese | A1, A2, B1 | |
-| Dutch | A1, A2, B1 | |
-| Turkish | A1, A2, B1 | |
-| Russian | A1, A2, B1 | Latin letters |
-| Japanese | A1, A2, B1 | romaji |
-| Chinese | A1, A2, B1 | pinyin |
-| Korean | A1, A2, B1 | Latin letters |
-| Arabic | A1, A2, B1 | Latin letters |
+| German | A1, A2, B1, B2 | |
+| Spanish | A1, A2, B1, B2 | |
+| French | A1, A2, B1, B2 | |
+| Italian | A1, A2, B1, B2 | |
+| Portuguese | A1, A2, B1, B2 | |
+| Dutch | A1, A2, B1, B2 | |
+| Turkish | A1, A2, B1, B2 | |
+| Russian | A1, A2, B1, B2 | Latin letters |
+| Japanese | A1, A2, B1, B2 | romaji |
+| Chinese | A1, A2, B1, B2 | pinyin |
+| Korean | A1, A2, B1, B2 | Latin letters |
+| Arabic | A1, A2, B1, B2 | Latin letters |
 
-## What you can do
+## How a course works
 
-* **Learn** – see a phrase, its English meaning, and a reading aid.
-  Press **Listen** for the natural voice, **Slow** for the same words at half
-  speed, and **Mark known** when you can say it.
-* **Grammar** – three short notes for the level, with examples.
-* **Speak** – press **Listen**, then **Record 6s** and say the phrase.
-  **Play my voice** lets you compare. **Check my speech** gives a match score
-  when the optional package below is installed.
-* **Quiz** – 10 questions for the level: choose the meaning, choose the phrase,
-  and listen and choose. Your best score is saved.
+Each level has three lessons on one theme:
+
+| Level | What you learn | Example lessons |
+| --- | --- | --- |
+| A1 | First contact | Hello and goodbye · My name and my country · At the café |
+| A2 | Travel, shopping, food | Travel and tickets · Shopping · In the restaurant |
+| B1 | Work, opinions, problems | Work and daily life · Opinions and plans · Problems and help |
+| B2 | Study, news, culture | Study and career · News and discussion · Culture and travel plans |
+
+A lesson has:
+
+* **A goal** – a clear sentence: "You can greet a person, thank a person, and say
+  goodbye." This is what a textbook lesson objective looks like.
+* **Phrases** – 5 words or sentences with the English meaning and a reading aid.
+  Press **Listen** for the natural voice, **Slow** for half speed, and
+  **Mark known** when you can say it.
+* **A grammar note** – one short box with the rule and examples, the same rule a
+  book such as Prima or a Duolingo unit teaches.
+* **A quiz** – **Practise this lesson** gives 5 questions on that lesson only:
+  choose the meaning, choose the phrase, and listen and choose.
+
+There is also a **Grammar** tab that shows the grammar notes of all lessons in
+the level, a **Speak** tab with a microphone and a match score, and a **Quiz**
+tab for the whole level.
 
 XP and the day streak grow as you work. Progress (known phrases, best quiz
 scores, XP, streak) is saved in `%APPDATA%\LingoLift\progress.json`.
@@ -118,9 +134,9 @@ internet.
 
 | File | Purpose |
 | --- | --- |
-| `app.py` | The window, the views, the quiz and the grammar tab |
-| `languages.py` | Collects the 12 languages from the folder `content` |
-| `content/` | One file for each language: 30 phrases and 9 grammar notes |
+| `app.py` | The window: course list, lesson path, lesson page, quiz, grammar tab |
+| `languages.py` | Collects the 12 courses from the folder `content` and reads them |
+| `content/` | One file for each language: 4 levels, 12 lessons, goals, grammar |
 | `speech.py` | Natural voice, Windows voice fallback, recording, speech check |
 | `assets/icon.ico` | The app icon (window, taskbar, exe file) |
 | `make_icon.py` | Draws `assets/icon.ico` again (optional) |
@@ -128,6 +144,6 @@ internet.
 | `LingoLift.bat` | Start the app on Windows (needs Python) |
 | `build-exe.bat` | Build `dist\LingoLift.exe` (one file, no Python needed) |
 
-To add a language, copy a file in `content`, change the code, the name and the
-phrases, then add it to the list in `languages.py`. Each phrase needs the text
-in the language (`t`) and the English meaning (`en`). Add `ro` for a reading aid.
+To add a lesson, open a file in `content` and add a dict with `title`, `goal`,
+`grammar` and `items` to the level's `lessons` list. An item needs the text in
+the language (`t`) and the English meaning (`en`). Add `ro` for a reading aid.

@@ -1,7 +1,8 @@
-LingoLift version 3 - how to start on Windows
+LingoLift version 4 - how to start on Windows
 
-12 languages, levels A1, A2 and B1, 30 phrases for each language, grammar notes,
-a natural voice, speaking practice and quizzes.
+12 languages, levels A1 to B2. Each level has 3 lessons.
+Each lesson has a goal, 5 phrases, a grammar note, and a short quiz.
+60 phrases and 12 grammar notes for each language.
 
 STEP 1  Install Python once
    Go to https://www.python.org/downloads/ and install Python 3.
@@ -11,6 +12,15 @@ STEP 2  Start the app
    Double-click LingoLift.bat. The first start installs two small packages
    (the window library and the natural voice) and opens the app.
    This happens only once.
+
+HOW A LESSON WORKS
+   1. Pick a course, then a level (A1, A2, B1, B2).
+   2. Open Lesson 1. Read the goal: what you can do after the lesson.
+   3. Press Listen on each phrase. Press Slow to hear it slower.
+   4. Press Mark known when you can say the phrase.
+   5. Read the grammar note at the bottom.
+   6. Press 'Practise this lesson' for a 5 question quiz.
+   The Grammar tab shows all notes of the level. The Quiz tab tests the whole level.
 
 THE VOICE
    The app speaks with the natural voices of Microsoft Edge. That is why the
