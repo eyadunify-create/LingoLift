@@ -1,0 +1,26 @@
+LingoLift version 2 - how to start on Windows
+
+This zip unpacks to a new folder, LingoLift-v2.
+It does not touch an older LingoLift folder, and Windows does not ask to replace files.
+You can delete the older folder after you check that this one works.
+
+STEP 1  Install Python once
+   Go to https://www.python.org/downloads/ and install Python 3.
+   During setup, tick 'Add python.exe to PATH'.
+
+STEP 2  Start the app
+   Double-click LingoLift.bat. The first start installs the window library and opens the app.
+   This happens only once.
+
+MAKE ONE EXE FILE (optional)
+   Double-click build-exe.bat and wait. The first build takes 5 to 15 minutes.
+   The window can look frozen. That is normal. Do not close it.
+   The exe is then in dist\LingoLift.exe. Copy that one file to any Windows PC.
+   Python is not needed on that PC.
+
+   You do not need the exe to use the app. LingoLift.bat starts the app now.
+
+Text to speech uses the Windows voices. For German, Spanish and other languages,
+add the language in Windows Settings > Time & language > Language & region,
+then install its speech pack. The app shows which voices are missing:
+press 'Speech check' on the start screen.
