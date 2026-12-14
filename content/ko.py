@@ -1,0 +1,68 @@
+LANG = {
+    "code": "ko",
+    "name": "Korean",
+    "speech": "ko",
+    "voice": "ko-KR-SunHiNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "안녕하세요", "en": "Hello", "ro": "annyeonghaseyo"},
+                {"t": "좋은 아침이에요", "en": "Good morning", "ro": "joeun achimieyo"},
+                {"t": "정말 감사합니다", "en": "Thank you very much", "ro": "jeongmal gamsahamnida"},
+                {"t": "부탁합니다", "en": "Please", "ro": "butakhamnida"},
+                {"t": "이름이 뭐예요?", "en": "What is your name?", "ro": "ireumi mwoyeyo?"},
+                {"t": "제 이름은 안나예요", "en": "My name is Anna", "ro": "je ireumeun Annayeyo"},
+                {"t": "저는 한국에서 왔어요", "en": "I come from Korea", "ro": "jeoneun hangugeseo wasseoyo"},
+                {"t": "영어 할 줄 아세요?", "en": "Can you speak English?", "ro": "yeongeo hal jul aseyo?"},
+                {"t": "죄송합니다", "en": "Sorry", "ro": "joesonghamnida"},
+                {"t": "안녕히 가세요", "en": "Goodbye", "ro": "annyeonghi gaseyo"},
+            ],
+            "grammar": [
+                {"title": "Verb last", "text": "Korean order is subject, object, verb: 저는 물을 마셔요 (jeoneun mureul masyeoyo) = I drink water."},
+                {"title": "Particles 은/는 and 을/를", "text": "은/는 marks the topic, 을/를 marks the object: 저는 물을 마셔요."},
+                {"title": "Polite -요", "text": "End the sentence with -요 to be polite: 가요 (I go), 마셔요 (I drink)."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "기차역이 어디예요?", "en": "Where is the train station?", "ro": "gichayeogi eodiyeyo?"},
+                {"t": "이거 얼마예요?", "en": "How much is this?", "ro": "igeo eolmayeyo?"},
+                {"t": "물 한 잔 주세요", "en": "A glass of water, please", "ro": "mul han jan juseyo"},
+                {"t": "예약했어요", "en": "I made a reservation", "ro": "yeyakhaesseoyo"},
+                {"t": "도와주실 수 있어요?", "en": "Can you help me?", "ro": "dowajusil su isseoyo?"},
+                {"t": "내일 서울에 가요", "en": "I go to Seoul tomorrow", "ro": "naeil seoure gayo"},
+                {"t": "음식이 맛있었어요", "en": "The food was delicious", "ro": "eumsigi masisseosseoyo"},
+                {"t": "못 알아들었어요", "en": "I did not understand", "ro": "mot aradeureosseoyo"},
+                {"t": "화장실이 어디예요?", "en": "Where is the toilet?", "ro": "hwajangsiri eodiyeyo?"},
+                {"t": "택시가 필요해요", "en": "I need a taxi", "ro": "taeksiga piryohaeyo"},
+            ],
+            "grammar": [
+                {"title": "주세요", "text": "Put 주세요 after the thing you want: 물 주세요 = water, please."},
+                {"title": "Time before the verb", "text": "내일 서울에 가요 = I go to Seoul tomorrow. The time word comes first."},
+                {"title": "Past tense -았/었어요", "text": "예약했어요 = I reserved. 맛있었어요 = it was delicious."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "기차가 취소돼서 늦었어요", "en": "I am late because the train was cancelled", "ro": "gichaga chwisodoeseo neujeosseoyo"},
+                {"t": "제 생각에는 좋은 생각이에요", "en": "In my opinion it is a good idea", "ro": "je saenggageneun joeun saenggagieyo"},
+                {"t": "여기서 삼 년째 일하고 있어요", "en": "I have worked here for three years", "ro": "yeogiseo sam nyeonjjae ilhago isseoyo"},
+                {"t": "다시 한 번 말씀해 주시겠어요?", "en": "Could you say that again?", "ro": "dasi han beon malsseumhae jusigesseoyo?"},
+                {"t": "주말이 기다려져요", "en": "I look forward to the weekend", "ro": "jumari gidaryeojyeoyo"},
+                {"t": "시간이 있으면 헬스장에 가요", "en": "If I have time, I go to the gym", "ro": "sigani isseumyeon helseujange gayo"},
+                {"t": "그건 예상하지 못했어요", "en": "I did not expect that", "ro": "geugeon yesanghaji motaesseoyo"},
+                {"t": "가족을 돌봐야 해요", "en": "I must take care of my family", "ro": "gajogeul dolbwaya haeyo"},
+                {"t": "한국에서 일하려고 한국어를 배워요", "en": "I learn Korean in order to work in Korea", "ro": "hangugeseo ilharyeogo hangugeoreul baewoyo"},
+                {"t": "내일 만날 수 있으면 좋겠어요", "en": "It would be nice if we could meet tomorrow", "ro": "naeil mannal su isseumyeon jokesseoyo"},
+            ],
+            "grammar": [
+                {"title": "Reason with -아서/어서", "text": "기차가 취소돼서 늦었어요 = The train was cancelled, so I am late."},
+                {"title": "-(으)려고 = in order to", "text": "한국에서 일하려고 한국어를 배워요 = I learn Korean in order to work in Korea."},
+                {"title": "-고 있어요 = am doing", "text": "일하고 있어요 = I am working. 여기서 삼 년째 일하고 있어요 = I have worked here for three years."},
+            ],
+        },
+    },
+}

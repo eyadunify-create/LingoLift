@@ -38,7 +38,7 @@ echo Step 1 of 3: installing the needed packages. This needs internet.
 echo This part is the slowest on the first run.
 echo.
 python -m pip install --upgrade pip
-python -m pip install "PySide6-Essentials" pyinstaller
+python -m pip install "PySide6-Essentials" pyinstaller edge-tts
 if errorlevel 1 (
   echo.
   echo The install did not work. Check your internet connection and try again.
@@ -54,7 +54,10 @@ python -m PyInstaller --noconfirm --onefile --windowed ^
   --name LingoLift ^
   --icon assets\icon.ico ^
   --add-data "assets\icon.ico;assets" ^
+  --version-file version_info.txt ^
   --hidden-import winsound ^
+  --hidden-import edge_tts ^
+  --collect-submodules edge_tts ^
   app.py
 if errorlevel 1 (
   echo.

@@ -1,0 +1,68 @@
+LANG = {
+    "code": "tr",
+    "name": "Turkish",
+    "speech": "tr",
+    "voice": "tr-TR-EmelNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Merhaba", "en": "Hello"},
+                {"t": "Günaydın", "en": "Good morning"},
+                {"t": "Çok teşekkür ederim", "en": "Thank you very much"},
+                {"t": "Lütfen", "en": "Please"},
+                {"t": "Adın ne?", "en": "What is your name?"},
+                {"t": "Benim adım Ana", "en": "My name is Ana"},
+                {"t": "Almanya'dan geliyorum", "en": "I come from Germany"},
+                {"t": "İngilizce biliyor musun?", "en": "Do you know English?"},
+                {"t": "Affedersiniz", "en": "Excuse me"},
+                {"t": "Hoşça kal", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "Verbs come last", "text": "Turkish order is subject, object, verb: Ben su içiyorum = I drink water."},
+                {"title": "Endings on the word", "text": "Grammar sits at the end of the word: ev (house), evde (at home), evden (from home), evler (houses)."},
+                {"title": "Vowel harmony", "text": "The ending follows the last vowel: -de or -da, -den or -dan. Ankara'da, İzmir'de."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Tren istasyonu nerede?", "en": "Where is the train station?"},
+                {"t": "Bu ne kadar?", "en": "How much is this?"},
+                {"t": "Bir su istiyorum, lütfen", "en": "I want a water, please"},
+                {"t": "Bir masa ayırttım", "en": "I booked a table"},
+                {"t": "Bana yardım edebilir misiniz?", "en": "Can you help me?"},
+                {"t": "Yarın İstanbul'a gidiyorum", "en": "I go to Istanbul tomorrow"},
+                {"t": "Yemek lezzetliydi", "en": "The food was tasty"},
+                {"t": "Anlamıyorum", "en": "I do not understand"},
+                {"t": "Tuvalet nerede?", "en": "Where is the toilet?"},
+                {"t": "Bir taksiye ihtiyacım var", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "The present continuous", "text": "gidiyorum = I am going. The ending -yor shows an action that goes on now, and it also covers the near future."},
+                {"title": "Case endings", "text": "İstanbul'a = to Istanbul, İstanbul'da = in Istanbul, İstanbul'dan = from Istanbul."},
+                {"title": "misin / misiniz", "text": "Add a question ending: Biliyor musun? = Do you know? Biliyor musunuz? is polite."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Tren iptal olduğu için geç kaldım", "en": "I am late because the train was cancelled"},
+                {"t": "Bence bu iyi bir fikir", "en": "In my opinion this is a good idea"},
+                {"t": "Üç yıldır burada çalışıyorum", "en": "I have worked here for three years"},
+                {"t": "Lütfen tekrar edebilir misiniz?", "en": "Could you repeat that, please?"},
+                {"t": "Hafta sonunu sabırsızlıkla bekliyorum", "en": "I look forward to the weekend"},
+                {"t": "Zamanım olursa spor salonuna giderim", "en": "If I have time, I go to the gym"},
+                {"t": "Bunu beklemiyordum", "en": "I did not expect that"},
+                {"t": "Aileme bakmam gerekiyor", "en": "I must take care of my family"},
+                {"t": "İstanbul'da çalışmak için Türkçe öğreniyorum", "en": "I learn Turkish in order to work in Istanbul"},
+                {"t": "Yarın görüşebilirsek çok iyi olur", "en": "It would be very good if we could meet tomorrow"},
+            ],
+            "grammar": [
+                {"title": "için = because and for", "text": "-dığı için = because: iptal olduğu için. -mak için = in order to: çalışmak için."},
+                {"title": "-dır / -dir", "text": "Üç yıldır = for three years. Add -dır to a length of time: iki saattir bekliyorum = I have waited for two hours."},
+                {"title": "-sa / -se = if", "text": "Zamanım olursa = if I have time. Add -sa or -se to the verb."},
+            ],
+        },
+    },
+}

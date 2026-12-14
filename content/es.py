@@ -1,0 +1,68 @@
+LANG = {
+    "code": "es",
+    "name": "Spanish",
+    "speech": "es",
+    "voice": "es-ES-ElviraNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Hola", "en": "Hello"},
+                {"t": "Buenos días", "en": "Good morning"},
+                {"t": "Muchas gracias", "en": "Thank you very much"},
+                {"t": "Por favor", "en": "Please"},
+                {"t": "¿Cómo te llamas?", "en": "What is your name?"},
+                {"t": "Me llamo Ana", "en": "My name is Ana"},
+                {"t": "Soy de España", "en": "I am from Spain"},
+                {"t": "¿Hablas inglés?", "en": "Do you speak English?"},
+                {"t": "Perdón", "en": "Excuse me"},
+                {"t": "Adiós", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "el and la", "text": "Spanish nouns are masculine (el libro) or feminine (la casa). Words that end in -o are usually masculine; words that end in -a are usually feminine."},
+                {"title": "ser and estar", "text": "ser tells what something is: Soy de España. estar tells where or how it is: Está en casa, estoy cansado."},
+                {"title": "Questions", "text": "Put ¿ at the start and ? at the end, and swap the order: ¿Hablas inglés? ¿Dónde está el baño?"},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "¿Dónde está la estación?", "en": "Where is the station?"},
+                {"t": "¿Cuánto cuesta esto?", "en": "How much does this cost?"},
+                {"t": "Quiero un agua, por favor", "en": "I want a water, please"},
+                {"t": "He reservado una mesa", "en": "I reserved a table"},
+                {"t": "¿Puede ayudarme?", "en": "Can you help me?"},
+                {"t": "Mañana voy a Madrid", "en": "I go to Madrid tomorrow"},
+                {"t": "La comida estaba rica", "en": "The food was tasty"},
+                {"t": "No entiendo", "en": "I do not understand"},
+                {"t": "¿Dónde está el baño?", "en": "Where is the toilet?"},
+                {"t": "Necesito un taxi", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "muy and mucho", "text": "muy goes before an adjective: muy caro. mucho goes before a noun or after a verb: mucho dinero, trabajo mucho."},
+                {"title": "The near future", "text": "ir + a + verb: Voy a viajar mañana. Vamos a comer ahora."},
+                {"title": "Polite forms", "text": "Use quisiera instead of quiero to be polite: Quisiera un café. ¿Puede ayudarme? is more polite than ¿Puedes ayudarme?"},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Llego tarde porque el tren se ha cancelado", "en": "I am late because the train was cancelled"},
+                {"t": "En mi opinión es una buena idea", "en": "In my opinion it is a good idea"},
+                {"t": "Trabajo aquí desde hace tres años", "en": "I have worked here for three years"},
+                {"t": "¿Puede repetirlo, por favor?", "en": "Can you repeat that, please?"},
+                {"t": "Tengo ganas de que llegue el fin de semana", "en": "I look forward to the weekend"},
+                {"t": "Si tengo tiempo, voy al gimnasio", "en": "If I have time, I go to the gym"},
+                {"t": "No me lo esperaba", "en": "I did not expect that"},
+                {"t": "Tengo que cuidar de mi familia", "en": "I must take care of my family"},
+                {"t": "Estudio español para trabajar en Madrid", "en": "I study Spanish in order to work in Madrid"},
+                {"t": "Sería estupendo si nos viéramos mañana", "en": "It would be great if we met tomorrow"},
+            ],
+            "grammar": [
+                {"title": "The present perfect", "text": "he, has, ha + participle: He reservado una mesa. ¿Has comido? The participle of -ar verbs ends in -ado; of -er and -ir verbs in -ido."},
+                {"title": "The subjunctive", "text": "After a wish or a feeling: Espero que llegue. Tengo ganas de que llegue el fin de semana. Use the -e form for -ar verbs and the -a form for -er and -ir verbs."},
+                {"title": "The conditional", "text": "sería, podría, tendría: Sería estupendo si... ¿Podría ayudarme?"},
+            ],
+        },
+    },
+}

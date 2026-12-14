@@ -1,0 +1,68 @@
+LANG = {
+    "code": "pt",
+    "name": "Portuguese",
+    "speech": "pt",
+    "voice": "pt-PT-RaquelNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Olá", "en": "Hello"},
+                {"t": "Bom dia", "en": "Good morning"},
+                {"t": "Muito obrigado", "en": "Thank you very much"},
+                {"t": "Por favor", "en": "Please"},
+                {"t": "Como te chamas?", "en": "What is your name?"},
+                {"t": "Chamo-me Ana", "en": "My name is Ana"},
+                {"t": "Sou de Portugal", "en": "I am from Portugal"},
+                {"t": "Falas inglês?", "en": "Do you speak English?"},
+                {"t": "Desculpa", "en": "Excuse me"},
+                {"t": "Adeus", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "o and a", "text": "Portuguese nouns are masculine (o livro) or feminine (a casa). Plural: os livros, as casas."},
+                {"title": "ser and estar", "text": "ser tells what something is: Sou de Portugal. estar tells where or how it is: Estou cansado, está em casa."},
+                {"title": "Nasal sounds", "text": "ão and õe come through the nose: não, pão, lições. Listen to the model voice and copy it."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Onde fica a estação?", "en": "Where is the station?"},
+                {"t": "Quanto custa isto?", "en": "How much does this cost?"},
+                {"t": "Queria uma água, por favor", "en": "I would like a water, please"},
+                {"t": "Reservei uma mesa", "en": "I reserved a table"},
+                {"t": "Pode ajudar-me?", "en": "Can you help me?"},
+                {"t": "Amanhã vou a Lisboa", "en": "I go to Lisbon tomorrow"},
+                {"t": "A comida estava boa", "en": "The food was good"},
+                {"t": "Não entendo", "en": "I do not understand"},
+                {"t": "Onde fica a casa de banho?", "en": "Where is the toilet?"},
+                {"t": "Preciso de um táxi", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "The near future", "text": "The present often means the future: Amanhã vou a Lisboa. You can also say Vou viajar amanhã."},
+                {"title": "há and the present", "text": "há = there is, or for a length of time: Estudo português há três anos."},
+                {"title": "Polite requests", "text": "queria is softer than quero: Queria um café. podia is softer than pode: Podia ajudar-me?"},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Estou atrasado porque o comboio foi cancelado", "en": "I am late because the train was cancelled"},
+                {"t": "Na minha opinião é uma boa ideia", "en": "In my opinion it is a good idea"},
+                {"t": "Trabalho aqui há três anos", "en": "I have worked here for three years"},
+                {"t": "Pode repetir, por favor?", "en": "Can you repeat that, please?"},
+                {"t": "Estou ansioso pelo fim de semana", "en": "I look forward to the weekend"},
+                {"t": "Se tiver tempo, vou ao ginásio", "en": "If I have time, I go to the gym"},
+                {"t": "Não estava à espera disso", "en": "I did not expect that"},
+                {"t": "Tenho de cuidar da minha família", "en": "I must take care of my family"},
+                {"t": "Estudo português para trabalhar em Lisboa", "en": "I study Portuguese in order to work in Lisbon"},
+                {"t": "Seria ótimo se nos encontrássemos amanhã", "en": "It would be great if we met tomorrow"},
+            ],
+            "grammar": [
+                {"title": "The simple past", "text": "Reservei uma mesa. Falei com ele. The -ei and -ou endings are common: trabalhei, trabalhou."},
+                {"title": "para and porque", "text": "para = in order to: Estudo para trabalhar. porque = because: Estou atrasado porque o comboio foi cancelado."},
+                {"title": "The conditional", "text": "seria, podia, gostaria: Seria ótimo. Gostaria de um café."},
+            ],
+        },
+    },
+}

@@ -1,0 +1,68 @@
+LANG = {
+    "code": "nl",
+    "name": "Dutch",
+    "speech": "nl",
+    "voice": "nl-NL-FennaNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Hallo", "en": "Hello"},
+                {"t": "Goedemorgen", "en": "Good morning"},
+                {"t": "Dank je wel", "en": "Thank you"},
+                {"t": "Alsjeblieft", "en": "Please / Here you are"},
+                {"t": "Hoe heet jij?", "en": "What is your name?"},
+                {"t": "Ik heet Ana", "en": "My name is Ana"},
+                {"t": "Ik kom uit Nederland", "en": "I come from the Netherlands"},
+                {"t": "Spreek je Engels?", "en": "Do you speak English?"},
+                {"t": "Pardon", "en": "Excuse me"},
+                {"t": "Tot ziens", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "de and het", "text": "Two of three Dutch nouns take de: de man, de vrouw. The rest take het: het huis. Learn the article with each new word."},
+                {"title": "The verb is second", "text": "Ik kom uit Nederland. Morgen ga ik naar Amsterdam. The verb stays in second place, also when the sentence starts with a time word."},
+                {"title": "je and u", "text": "je is friendly, for friends and children. u is polite, for strangers and older people."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Waar is het station?", "en": "Where is the station?"},
+                {"t": "Hoeveel kost dit?", "en": "How much does this cost?"},
+                {"t": "Ik wil graag een water, alstublieft", "en": "I would like a water, please"},
+                {"t": "Ik heb een tafel gereserveerd", "en": "I reserved a table"},
+                {"t": "Kunt u mij helpen?", "en": "Can you help me?"},
+                {"t": "Morgen ga ik naar Amsterdam", "en": "I go to Amsterdam tomorrow"},
+                {"t": "Het eten was lekker", "en": "The food was tasty"},
+                {"t": "Ik begrijp het niet", "en": "I do not understand"},
+                {"t": "Waar is het toilet?", "en": "Where is the toilet?"},
+                {"t": "Ik heb een taxi nodig", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "graag", "text": "graag means with pleasure. Ik wil graag een koffie = I would like a coffee."},
+                {"title": "The perfect tense", "text": "hebben or zijn + past participle: Ik heb gereserveerd. Ik ben gekomen. Movement verbs take zijn."},
+                {"title": "Questions", "text": "With a question word the order stays: Waar is het station? Without one, the verb comes first: Kom je morgen?"},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Ik ben laat omdat de trein is uitgevallen", "en": "I am late because the train was cancelled"},
+                {"t": "Volgens mij is dat een goed idee", "en": "In my opinion that is a good idea"},
+                {"t": "Ik werk hier al drie jaar", "en": "I have worked here for three years"},
+                {"t": "Kunt u dat herhalen, alstublieft?", "en": "Can you repeat that, please?"},
+                {"t": "Ik kijk uit naar het weekend", "en": "I look forward to the weekend"},
+                {"t": "Als ik tijd heb, ga ik naar de sportschool", "en": "If I have time, I go to the gym"},
+                {"t": "Dat had ik niet verwacht", "en": "I did not expect that"},
+                {"t": "Ik moet voor mijn familie zorgen", "en": "I must take care of my family"},
+                {"t": "Ik leer Nederlands om in Amsterdam te werken", "en": "I learn Dutch in order to work in Amsterdam"},
+                {"t": "Het zou fijn zijn als we elkaar morgen zien", "en": "It would be nice if we see each other tomorrow"},
+            ],
+            "grammar": [
+                {"title": "om ... te", "text": "For a purpose: Ik leer Nederlands om in Amsterdam te werken."},
+                {"title": "Verb at the end", "text": "After omdat, als, dat and toen the verb goes to the end: ... omdat de trein is uitgevallen."},
+                {"title": "zou", "text": "zou makes a sentence softer or unreal: Het zou fijn zijn. Zou u mij kunnen helpen?"},
+            ],
+        },
+    },
+}

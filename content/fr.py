@@ -1,0 +1,68 @@
+LANG = {
+    "code": "fr",
+    "name": "French",
+    "speech": "fr",
+    "voice": "fr-FR-DeniseNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Bonjour", "en": "Hello"},
+                {"t": "Salut", "en": "Hi"},
+                {"t": "Merci beaucoup", "en": "Thank you very much"},
+                {"t": "S'il vous plaît", "en": "Please"},
+                {"t": "Comment tu t'appelles ?", "en": "What is your name?"},
+                {"t": "Je m'appelle Ana", "en": "My name is Ana"},
+                {"t": "Je viens de France", "en": "I come from France"},
+                {"t": "Tu parles anglais ?", "en": "Do you speak English?"},
+                {"t": "Excusez-moi", "en": "Excuse me"},
+                {"t": "Au revoir", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "le and la", "text": "French nouns are masculine (le livre) or feminine (la maison). In a plural, both become les: les livres, les maisons."},
+                {"title": "tu and vous", "text": "tu is for one friend. vous is polite, and also for more than one person: Vous parlez anglais ?"},
+                {"title": "Verbs in the present", "text": "je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Many verbs end like this; the ending changes, the stem stays."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Où est la gare ?", "en": "Where is the train station?"},
+                {"t": "Combien ça coûte ?", "en": "How much does this cost?"},
+                {"t": "Je voudrais une eau, s'il vous plaît", "en": "I would like a water, please"},
+                {"t": "J'ai réservé une table", "en": "I reserved a table"},
+                {"t": "Vous pouvez m'aider ?", "en": "Can you help me?"},
+                {"t": "Demain je vais à Paris", "en": "I go to Paris tomorrow"},
+                {"t": "Le repas était délicieux", "en": "The meal was delicious"},
+                {"t": "Je ne comprends pas", "en": "I do not understand"},
+                {"t": "Où sont les toilettes ?", "en": "Where is the toilet?"},
+                {"t": "J'ai besoin d'un taxi", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "Say the sound, not the letter", "text": "Many letters at the end of a word are silent: petit, vous parlez, beaucoup. Listen and repeat; do not say every letter."},
+                {"title": "The near future", "text": "aller + verb: Je vais partir demain. Nous allons manger."},
+                {"title": "Polite requests", "text": "Je voudrais ... is softer than Je veux ... Add s'il vous plaît to be polite."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Je suis en retard parce que le train a été annulé", "en": "I am late because the train was cancelled"},
+                {"t": "À mon avis, c'est une bonne idée", "en": "In my opinion it is a good idea"},
+                {"t": "Je travaille ici depuis trois ans", "en": "I have worked here for three years"},
+                {"t": "Pouvez-vous répéter, s'il vous plaît ?", "en": "Can you repeat that, please?"},
+                {"t": "J'attends le week-end avec impatience", "en": "I look forward to the weekend"},
+                {"t": "Si j'ai le temps, je vais à la salle de sport", "en": "If I have time, I go to the gym"},
+                {"t": "Je ne m'y attendais pas", "en": "I did not expect that"},
+                {"t": "Je dois m'occuper de ma famille", "en": "I must take care of my family"},
+                {"t": "J'apprends le français pour travailler à Paris", "en": "I learn French in order to work in Paris"},
+                {"t": "Ce serait bien si on se voyait demain", "en": "It would be nice if we met tomorrow"},
+            ],
+            "grammar": [
+                {"title": "depuis and the present", "text": "French uses the present with depuis: Je travaille ici depuis trois ans = I have worked here for three years."},
+                {"title": "The past with avoir", "text": "avoir + participle: J'ai réservé. Il a mangé. Some verbs use être, for example aller: Je suis allé."},
+                {"title": "si + imperfect", "text": "Si j'avais le temps, j'irais. For today: Si j'ai le temps, je vais à la salle de sport."},
+            ],
+        },
+    },
+}

@@ -14,12 +14,12 @@ if errorlevel 1 (
   exit /b 1
 )
 
-python -c "import PySide6" >nul 2>nul
+python -c "import PySide6, edge_tts" >nul 2>nul
 if errorlevel 1 (
-  echo First start: installing the window library PySide6.
+  echo First start: installing the window library and the natural voice.
   echo This needs internet and can take a few minutes.
   echo.
-  python -m pip install PySide6-Essentials
+  python -m pip install PySide6-Essentials edge-tts
   if errorlevel 1 (
     echo.
     echo The install did not work. Check your internet connection and try again.

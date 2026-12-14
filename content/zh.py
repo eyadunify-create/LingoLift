@@ -1,0 +1,68 @@
+LANG = {
+    "code": "zh",
+    "name": "Chinese",
+    "speech": "zh",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "你好", "en": "Hello", "ro": "nǐ hǎo"},
+                {"t": "早上好", "en": "Good morning", "ro": "zǎo shang hǎo"},
+                {"t": "非常感谢", "en": "Thank you very much", "ro": "fēicháng gǎnxiè"},
+                {"t": "请", "en": "Please", "ro": "qǐng"},
+                {"t": "你叫什么名字？", "en": "What is your name?", "ro": "nǐ jiào shénme míngzi?"},
+                {"t": "我叫安娜", "en": "My name is Anna", "ro": "wǒ jiào Ānnà"},
+                {"t": "我来自中国", "en": "I come from China", "ro": "wǒ láizì Zhōngguó"},
+                {"t": "你会说英语吗？", "en": "Can you speak English?", "ro": "nǐ huì shuō Yīngyǔ ma?"},
+                {"t": "对不起", "en": "Sorry", "ro": "duìbuqǐ"},
+                {"t": "再见", "en": "Goodbye", "ro": "zàijiàn"},
+            ],
+            "grammar": [
+                {"title": "Tones change the word", "text": "Chinese has four tones. mā (mother), má (hemp), mǎ (horse), mà (to scold). Copy the model voice; the tone is part of the word."},
+                {"title": "No verb endings", "text": "Chinese verbs never change: 我去 (I go), 你去 (you go), 昨天我去 (yesterday I went). Time words show the tense."},
+                {"title": "Questions with 吗", "text": "Add 吗 at the end: 你会说英语吗？ = Can you speak English? No word order change is needed."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "火车站在哪里？", "en": "Where is the train station?", "ro": "huǒchēzhàn zài nǎlǐ?"},
+                {"t": "这个多少钱？", "en": "How much is this?", "ro": "zhège duōshǎo qián?"},
+                {"t": "我要一杯水，谢谢", "en": "I want a glass of water, thank you", "ro": "wǒ yào yì bēi shuǐ, xièxie"},
+                {"t": "我订了一张桌子", "en": "I booked a table", "ro": "wǒ dìng le yì zhāng zhuōzi"},
+                {"t": "你能帮我吗？", "en": "Can you help me?", "ro": "nǐ néng bāng wǒ ma?"},
+                {"t": "我明天去北京", "en": "I go to Beijing tomorrow", "ro": "wǒ míngtiān qù Běijīng"},
+                {"t": "菜很好吃", "en": "The food is delicious", "ro": "cài hěn hǎochī"},
+                {"t": "我不懂", "en": "I do not understand", "ro": "wǒ bù dǒng"},
+                {"t": "洗手间在哪里？", "en": "Where is the toilet?", "ro": "xǐshǒujiān zài nǎlǐ?"},
+                {"t": "我需要一辆出租车", "en": "I need a taxi", "ro": "wǒ xūyào yí liàng chūzūchē"},
+            ],
+            "grammar": [
+                {"title": "Time before the verb", "text": "Put the time first: 我明天去北京 = I go to Beijing tomorrow. Not at the end."},
+                {"title": "了 for a finished action", "text": "我订了一张桌子 = I booked a table. 了 shows the action is done."},
+                {"title": "Class words", "text": "Nouns need a counting word: 一个人 (a person), 一张桌子 (a table), 一杯水 (a glass of water)."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "我迟到了，因为火车取消了", "en": "I am late because the train was cancelled", "ro": "wǒ chídào le, yīnwèi huǒchē qǔxiāo le"},
+                {"t": "我认为这是个好主意", "en": "I think this is a good idea", "ro": "wǒ rènwéi zhè shì ge hǎo zhǔyi"},
+                {"t": "我在这里工作了三年", "en": "I have worked here for three years", "ro": "wǒ zài zhèlǐ gōngzuò le sān nián"},
+                {"t": "请您再说一遍好吗？", "en": "Could you say that again, please?", "ro": "qǐng nín zài shuō yí biàn hǎo ma?"},
+                {"t": "我很期待周末", "en": "I look forward to the weekend", "ro": "wǒ hěn qīdài zhōumò"},
+                {"t": "如果我有时间，我就去健身房", "en": "If I have time, I go to the gym", "ro": "rúguǒ wǒ yǒu shíjiān, wǒ jiù qù jiànshēnfáng"},
+                {"t": "我没想到会这样", "en": "I did not expect that", "ro": "wǒ méi xiǎngdào huì zhèyàng"},
+                {"t": "我必须照顾我的家人", "en": "I must take care of my family", "ro": "wǒ bìxū zhàogù wǒ de jiārén"},
+                {"t": "我学中文是为了在中国工作", "en": "I learn Chinese in order to work in China", "ro": "wǒ xué Zhōngwén shì wèile zài Zhōngguó gōngzuò"},
+                {"t": "如果我们明天能见面就太好了", "en": "It would be great if we could meet tomorrow", "ro": "rúguǒ wǒmen míngtiān néng jiànmiàn jiù tài hǎo le"},
+            ],
+            "grammar": [
+                {"title": "如果 ... 就 ...", "text": "如果 = if, 就 = then: 如果我有时间，我就去健身房."},
+                {"title": "是为了 = in order to", "text": "我学中文是为了在中国工作 = I learn Chinese in order to work in China."},
+                {"title": "过 for experience", "text": "我去过中国 = I have been to China. 过 shows you did it at least once."},
+            ],
+        },
+    },
+}

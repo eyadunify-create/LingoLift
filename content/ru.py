@@ -1,0 +1,68 @@
+LANG = {
+    "code": "ru",
+    "name": "Russian",
+    "speech": "ru",
+    "voice": "ru-RU-SvetlanaNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Привет", "en": "Hi", "ro": "privet"},
+                {"t": "Доброе утро", "en": "Good morning", "ro": "dobroye utro"},
+                {"t": "Большое спасибо", "en": "Thank you very much", "ro": "bolshoye spasibo"},
+                {"t": "Пожалуйста", "en": "Please", "ro": "pozhaluysta"},
+                {"t": "Как тебя зовут?", "en": "What is your name?", "ro": "kak tebya zovut?"},
+                {"t": "Меня зовут Анна", "en": "My name is Anna", "ro": "menya zovut Anna"},
+                {"t": "Я из России", "en": "I am from Russia", "ro": "ya iz Rossii"},
+                {"t": "Ты говоришь по-английски?", "en": "Do you speak English?", "ro": "ty govorish po-angliyski?"},
+                {"t": "Извините", "en": "Excuse me", "ro": "izvinite"},
+                {"t": "До свидания", "en": "Goodbye", "ro": "do svidaniya"},
+            ],
+            "grammar": [
+                {"title": "No 'to be' now", "text": "Russian leaves out the verb in the present: Я студент = I am a student. Она дома = She is at home."},
+                {"title": "Past tense and gender", "text": "The past changes with the speaker: он работал, она работала, они работали."},
+                {"title": "Learn words in phrases", "text": "Russian nouns change their ending with the job they do in the sentence (cases). Learn whole phrases first: Я из России."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Где вокзал?", "en": "Where is the train station?", "ro": "gde vokzal?"},
+                {"t": "Сколько это стоит?", "en": "How much does this cost?", "ro": "skolko eto stoit?"},
+                {"t": "Я хочу воды, пожалуйста", "en": "I want water, please", "ro": "ya khochu vody, pozhaluysta"},
+                {"t": "Я забронировал столик", "en": "I booked a table", "ro": "ya zabroniroval stolik"},
+                {"t": "Вы можете мне помочь?", "en": "Can you help me?", "ro": "vy mozhete mne pomoch?"},
+                {"t": "Завтра я еду в Москву", "en": "I go to Moscow tomorrow", "ro": "zavtra ya yedu v Moskvu"},
+                {"t": "Еда была вкусной", "en": "The food was tasty", "ro": "yeda byla vkusnoy"},
+                {"t": "Я не понимаю", "en": "I do not understand", "ro": "ya ne ponimayu"},
+                {"t": "Где туалет?", "en": "Where is the toilet?", "ro": "gde tualet?"},
+                {"t": "Мне нужно такси", "en": "I need a taxi", "ro": "mne nuzhno taksi"},
+            ],
+            "grammar": [
+                {"title": "в and на", "text": "в for cities and closed places: в Москве, в магазине. на for open places: на работе, на улице."},
+                {"title": "ты and вы", "text": "ты is for friends. вы is polite, and also for more than one person."},
+                {"title": "The future", "text": "Use the present of a movement verb or буду + verb: Завтра я еду в Москву. Завтра я буду работать."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Я опоздал, потому что поезд отменили", "en": "I am late because the train was cancelled", "ro": "ya opozdal, potomu chto poyezd otmenili"},
+                {"t": "По-моему, это хорошая идея", "en": "In my opinion it is a good idea", "ro": "po-moyemu, eto khoroshaya ideya"},
+                {"t": "Я работаю здесь три года", "en": "I have worked here for three years", "ro": "ya rabotayu zdes tri goda"},
+                {"t": "Не могли бы вы повторить?", "en": "Could you repeat that?", "ro": "ne mogli by vy povtorit?"},
+                {"t": "Я жду выходных", "en": "I look forward to the weekend", "ro": "ya zhdu vykhodnykh"},
+                {"t": "Если будет время, я пойду в спортзал", "en": "If there is time, I will go to the gym", "ro": "yesli budet vremya, ya poydu v sportzal"},
+                {"t": "Я этого не ожидал", "en": "I did not expect that", "ro": "ya etogo ne ozhidal"},
+                {"t": "Мне нужно заботиться о семье", "en": "I must take care of my family", "ro": "mne nuzhno zabotitsya o semye"},
+                {"t": "Я учу русский, чтобы работать в Москве", "en": "I learn Russian in order to work in Moscow", "ro": "ya uchu russkiy, chtoby rabotat v Moskve"},
+                {"t": "Было бы здорово встретиться завтра", "en": "It would be great to meet tomorrow", "ro": "bylo by zdorovo vstretitsya zavtra"},
+            ],
+            "grammar": [
+                {"title": "потому что and чтобы", "text": "потому что = because: Я опоздал, потому что... чтобы = in order to: Я учу русский, чтобы работать."},
+                {"title": "бы for unreal things", "text": "бы + past tense: Я бы пошёл. Было бы здорово = It would be great."},
+                {"title": "Verb pairs", "text": "Many verbs come in pairs: говорить / сказать, читать / прочитать. One is for a habit, the other for one finished action."},
+            ],
+        },
+    },
+}

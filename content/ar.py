@@ -1,0 +1,68 @@
+LANG = {
+    "code": "ar",
+    "name": "Arabic",
+    "speech": "ar",
+    "voice": "ar-SA-ZariyahNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "مرحبًا", "en": "Hello", "ro": "marhaban"},
+                {"t": "صباح الخير", "en": "Good morning", "ro": "sabah al-khayr"},
+                {"t": "شكرًا جزيلًا", "en": "Thank you very much", "ro": "shukran jazilan"},
+                {"t": "من فضلك", "en": "Please", "ro": "min fadlik"},
+                {"t": "ما اسمك؟", "en": "What is your name?", "ro": "ma ismuk?"},
+                {"t": "اسمي آنا", "en": "My name is Anna", "ro": "ismi Ana"},
+                {"t": "أنا من مصر", "en": "I am from Egypt", "ro": "ana min Misr"},
+                {"t": "هل تتكلم الإنجليزية؟", "en": "Do you speak English?", "ro": "hal tatakallam al-injliziyya?"},
+                {"t": "عفوًا", "en": "Excuse me", "ro": "afwan"},
+                {"t": "مع السلامة", "en": "Goodbye", "ro": "maʿa al-salama"},
+            ],
+            "grammar": [
+                {"title": "Read right to left", "text": "Arabic starts on the right. The words in this app are written the normal way, so read each line from the right side."},
+                {"title": "No 'is' needed", "text": "أنا من مصر = I am from Egypt. The present 'is' or 'am' is left out."},
+                {"title": "Sun and moon letters", "text": "ال (the) sounds like al, but before some letters it sounds like the next letter: الشمس (ash-shams) = the sun."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "أين محطة القطار؟", "en": "Where is the train station?", "ro": "ayna mahattat al-qitar?"},
+                {"t": "كم سعر هذا؟", "en": "How much is this?", "ro": "kam siʿr hadha?"},
+                {"t": "أريد ماءً من فضلك", "en": "I want water, please", "ro": "urid ma'an min fadlik"},
+                {"t": "حجزت طاولة", "en": "I booked a table", "ro": "hajaztu tawila"},
+                {"t": "هل يمكنك مساعدتي؟", "en": "Can you help me?", "ro": "hal yumkinuka musaʿadati?"},
+                {"t": "سأسافر غدًا إلى القاهرة", "en": "I travel to Cairo tomorrow", "ro": "sa'usafir ghadan ila al-Qahira"},
+                {"t": "كان الطعام لذيذًا", "en": "The food was delicious", "ro": "kan al-taʿam ladhidhan"},
+                {"t": "لا أفهم", "en": "I do not understand", "ro": "la afham"},
+                {"t": "أين الحمام؟", "en": "Where is the toilet?", "ro": "ayna al-hammam?"},
+                {"t": "أحتاج سيارة أجرة", "en": "I need a taxi", "ro": "ahtaj sayyarat ujra"},
+            ],
+            "grammar": [
+                {"title": "The future with سـ", "text": "Add سـ to the verb: سأسافر = I will travel. Or use سوف: سوف أسافر."},
+                {"title": "أين and هل", "text": "أين = where: أين الحمام؟ هل starts a yes/no question: هل تتكلم الإنجليزية؟"},
+                {"title": "Adjectives after the noun", "text": "الطعام لذيذ = the food is delicious. The adjective follows the noun and agrees with it."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "تأخرت لأن القطار أُلغي", "en": "I am late because the train was cancelled", "ro": "ta'akhkhartu li'anna al-qitar ulghi"},
+                {"t": "في رأيي هذه فكرة جيدة", "en": "In my opinion this is a good idea", "ro": "fi ra'yi hadhihi fikra jayyida"},
+                {"t": "أعمل هنا منذ ثلاث سنوات", "en": "I have worked here for three years", "ro": "aʿmal huna mundhu thalath sanawat"},
+                {"t": "هل يمكنك أن تعيد من فضلك؟", "en": "Could you repeat that, please?", "ro": "hal yumkinuka an tuʿid min fadlik?"},
+                {"t": "أتطلع إلى نهاية الأسبوع", "en": "I look forward to the weekend", "ro": "atatalaʿ ila nihayat al-usbuʿ"},
+                {"t": "إذا كان لدي وقت أذهب إلى الصالة الرياضية", "en": "If I have time, I go to the gym", "ro": "idha kana ladayya waqt adhhab ila al-sala al-riyadiyya"},
+                {"t": "لم أتوقع ذلك", "en": "I did not expect that", "ro": "lam atawaqqaʿ dhalik"},
+                {"t": "يجب أن أعتني بعائلتي", "en": "I must take care of my family", "ro": "yajib an aʿtani biʿa'ilati"},
+                {"t": "أتعلم العربية لأعمل في القاهرة", "en": "I learn Arabic in order to work in Cairo", "ro": "ataʿallam al-ʿarabiyya li-aʿmal fi al-Qahira"},
+                {"t": "سيكون رائعًا لو التقينا غدًا", "en": "It would be great if we met tomorrow", "ro": "sayakun ra'iʿan law iltaqayna ghadan"},
+            ],
+            "grammar": [
+                {"title": "لأن = because", "text": "تأخرت لأن القطار أُلغي = I am late because the train was cancelled."},
+                {"title": "لـ for purpose", "text": "لأعمل = in order to work. أتعلم العربية لأعمل في القاهرة."},
+                {"title": "منذ with the present", "text": "أعمل هنا منذ ثلاث سنوات = I have worked here for three years. Arabic keeps the present with منذ."},
+            ],
+        },
+    },
+}

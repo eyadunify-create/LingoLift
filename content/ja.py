@@ -1,0 +1,68 @@
+LANG = {
+    "code": "ja",
+    "name": "Japanese",
+    "speech": "ja",
+    "voice": "ja-JP-NanamiNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "こんにちは", "en": "Hello", "ro": "konnichiwa"},
+                {"t": "おはようございます", "en": "Good morning", "ro": "ohayou gozaimasu"},
+                {"t": "ありがとうございます", "en": "Thank you very much", "ro": "arigatou gozaimasu"},
+                {"t": "お願いします", "en": "Please", "ro": "onegaishimasu"},
+                {"t": "お名前は何ですか", "en": "What is your name?", "ro": "onamae wa nan desu ka"},
+                {"t": "アナです", "en": "I am Ana", "ro": "Ana desu"},
+                {"t": "日本から来ました", "en": "I come from Japan", "ro": "Nihon kara kimashita"},
+                {"t": "英語を話せますか", "en": "Can you speak English?", "ro": "eigo o hanasemasu ka"},
+                {"t": "すみません", "en": "Excuse me", "ro": "sumimasen"},
+                {"t": "さようなら", "en": "Goodbye", "ro": "sayounara"},
+            ],
+            "grammar": [
+                {"title": "The verb comes last", "text": "Japanese order is subject, object, verb: 私は水を飲みます (watashi wa mizu o nomimasu) = I drink water."},
+                {"title": "Particles は and を", "text": "は (wa) marks the topic. を (o) marks the object: 水をください (mizu o kudasai) = water, please."},
+                {"title": "Polite -masu", "text": "The polite form ends in -masu: 行きます (ikimasu) = I go, 話します (hanashimasu) = I speak."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "駅はどこですか", "en": "Where is the station?", "ro": "eki wa doko desu ka"},
+                {"t": "これはいくらですか", "en": "How much is this?", "ro": "kore wa ikura desu ka"},
+                {"t": "水をください", "en": "Water, please", "ro": "mizu o kudasai"},
+                {"t": "予約しました", "en": "I made a reservation", "ro": "yoyaku shimashita"},
+                {"t": "手伝ってもらえますか", "en": "Can you help me?", "ro": "tetsudatte moraemasu ka"},
+                {"t": "明日東京に行きます", "en": "I go to Tokyo tomorrow", "ro": "ashita Toukyou ni ikimasu"},
+                {"t": "料理はおいしかったです", "en": "The food was delicious", "ro": "ryouri wa oishikatta desu"},
+                {"t": "わかりません", "en": "I do not understand", "ro": "wakarimasen"},
+                {"t": "トイレはどこですか", "en": "Where is the toilet?", "ro": "toire wa doko desu ka"},
+                {"t": "タクシーが必要です", "en": "I need a taxi", "ro": "takushii ga hitsuyou desu"},
+            ],
+            "grammar": [
+                {"title": "Question particle か", "text": "Add か at the end to make a question: 駅はどこですか (eki wa doko desu ka)."},
+                {"title": "これ, それ, あれ", "text": "これ = this (near me), それ = that (near you), あれ = that (over there)."},
+                {"title": "The past", "text": "Polite past: -mashita (行きました). Adjectives: おいしい becomes おいしかった."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "電車が止まったので遅れました", "en": "I am late because the train stopped", "ro": "densha ga tomatta node okuremashita"},
+                {"t": "私はいい考えだと思います", "en": "I think it is a good idea", "ro": "watashi wa ii kangae da to omoimasu"},
+                {"t": "三年間ここで働いています", "en": "I have worked here for three years", "ro": "sannenkan koko de hataraite imasu"},
+                {"t": "もう一度言ってもらえますか", "en": "Could you say that again?", "ro": "mou ichido itte moraemasu ka"},
+                {"t": "週末が楽しみです", "en": "I look forward to the weekend", "ro": "shuumatsu ga tanoshimi desu"},
+                {"t": "時間があればジムに行きます", "en": "If I have time, I go to the gym", "ro": "jikan ga areba jimu ni ikimasu"},
+                {"t": "それは予想していませんでした", "en": "I did not expect that", "ro": "sore wa yosou shite imasen deshita"},
+                {"t": "家族の世話をしなければなりません", "en": "I must take care of my family", "ro": "kazoku no sewa o shinakereba narimasen"},
+                {"t": "日本で働くために日本語を勉強しています", "en": "I study Japanese in order to work in Japan", "ro": "Nihon de hataraku tame ni nihongo o benkyou shite imasu"},
+                {"t": "明日会えたらいいですね", "en": "It would be nice if we could meet tomorrow", "ro": "ashita aetara ii desu ne"},
+            ],
+            "grammar": [
+                {"title": "Reason with ので and から", "text": "電車が止まったので遅れました. ので is softer, から is more direct."},
+                {"title": "Purpose with ために", "text": "日本で働くために = in order to work in Japan."},
+                {"title": "〜なければなりません", "text": "This means must: 家族の世話をしなければなりません = I must take care of my family."},
+            ],
+        },
+    },
+}

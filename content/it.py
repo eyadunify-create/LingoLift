@@ -1,0 +1,68 @@
+LANG = {
+    "code": "it",
+    "name": "Italian",
+    "speech": "it",
+    "voice": "it-IT-ElsaNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Ciao", "en": "Hello"},
+                {"t": "Buongiorno", "en": "Good morning"},
+                {"t": "Grazie mille", "en": "Thank you very much"},
+                {"t": "Per favore", "en": "Please"},
+                {"t": "Come ti chiami?", "en": "What is your name?"},
+                {"t": "Mi chiamo Ana", "en": "My name is Ana"},
+                {"t": "Vengo dall'Italia", "en": "I come from Italy"},
+                {"t": "Parli inglese?", "en": "Do you speak English?"},
+                {"t": "Scusa", "en": "Excuse me"},
+                {"t": "Arrivederci", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "il and la", "text": "Italian nouns are masculine (il libro) or feminine (la casa). Before a vowel: l'amico, l'acqua. In a plural: i libri, le case."},
+                {"title": "tu and Lei", "text": "tu is for a friend. Lei is polite: Lei parla inglese? Lei takes the same verb form as lui and lei."},
+                {"title": "Verbs in the present", "text": "io parlo, tu parli, lui parla, noi parliamo, voi parlate, loro parlano. The -are group works like this; -ere and -ire verbs have their own endings."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Dov'è la stazione?", "en": "Where is the station?"},
+                {"t": "Quanto costa questo?", "en": "How much does this cost?"},
+                {"t": "Vorrei un'acqua, per favore", "en": "I would like a water, please"},
+                {"t": "Ho prenotato un tavolo", "en": "I reserved a table"},
+                {"t": "Può aiutarmi?", "en": "Can you help me?"},
+                {"t": "Domani vado a Roma", "en": "I go to Rome tomorrow"},
+                {"t": "Il cibo era buono", "en": "The food was good"},
+                {"t": "Non capisco", "en": "I do not understand"},
+                {"t": "Dov'è il bagno?", "en": "Where is the toilet?"},
+                {"t": "Ho bisogno di un taxi", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "The near future", "text": "The present often means the future: Domani vado a Roma. You can also use stare per: Sto per partire."},
+                {"title": "molto and molto", "text": "molto before a noun means much or many: molti libri. After a verb it means a lot: lavoro molto."},
+                {"title": "Polite requests", "text": "vorrei is softer than voglio: Vorrei un caffè. Use per favore."},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Sono in ritardo perché il treno è stato cancellato", "en": "I am late because the train was cancelled"},
+                {"t": "Secondo me è una buona idea", "en": "In my opinion it is a good idea"},
+                {"t": "Lavoro qui da tre anni", "en": "I have worked here for three years"},
+                {"t": "Può ripetere, per favore?", "en": "Can you repeat that, please?"},
+                {"t": "Non vedo l'ora che arrivi il fine settimana", "en": "I look forward to the weekend"},
+                {"t": "Se ho tempo, vado in palestra", "en": "If I have time, I go to the gym"},
+                {"t": "Non me lo aspettavo", "en": "I did not expect that"},
+                {"t": "Devo prendermi cura della mia famiglia", "en": "I must take care of my family"},
+                {"t": "Studio italiano per lavorare a Roma", "en": "I study Italian in order to work in Rome"},
+                {"t": "Sarebbe bello se ci vedessimo domani", "en": "It would be nice if we met tomorrow"},
+            ],
+            "grammar": [
+                {"title": "da and the present", "text": "Italian uses the present with da: Lavoro qui da tre anni = I have worked here for three years."},
+                {"title": "The past with avere", "text": "avere + participle: Ho prenotato. Ho mangiato. Verbs of movement use essere: Sono andato."},
+                {"title": "The conditional", "text": "sarebbe, potrei, vorrei: Sarebbe bello. Potrei avere un'acqua?"},
+            ],
+        },
+    },
+}

@@ -1,0 +1,68 @@
+LANG = {
+    "code": "de",
+    "name": "German",
+    "speech": "de",
+    "voice": "de-DE-KatjaNeural",
+    "levels": {
+        "A1": {
+            "title": "First words",
+            "items": [
+                {"t": "Hallo", "en": "Hello"},
+                {"t": "Guten Morgen", "en": "Good morning"},
+                {"t": "Danke schön", "en": "Thank you very much"},
+                {"t": "Bitte", "en": "Please / You are welcome"},
+                {"t": "Wie heißt du?", "en": "What is your name?"},
+                {"t": "Ich heiße Ana", "en": "My name is Ana"},
+                {"t": "Ich komme aus Deutschland", "en": "I come from Germany"},
+                {"t": "Sprichst du Englisch?", "en": "Do you speak English?"},
+                {"t": "Entschuldigung", "en": "Excuse me"},
+                {"t": "Auf Wiedersehen", "en": "Goodbye"},
+            ],
+            "grammar": [
+                {"title": "der, die, das", "text": "Every German noun has a gender: der (masculine), die (feminine), das (neuter). Learn the article with the word: der Bahnhof, die Straße, das Haus."},
+                {"title": "du and Sie", "text": "du is for one friend or a child. Sie is polite and works with strangers. Sie always starts with a capital letter."},
+                {"title": "The verb in the present", "text": "ich komme, du kommst, er kommt, wir kommen, ihr kommt, sie kommen. The ending -e is for ich, -st for du, -t for er and ihr."},
+            ],
+        },
+        "A2": {
+            "title": "Travel and shopping",
+            "items": [
+                {"t": "Wo ist der Bahnhof?", "en": "Where is the train station?"},
+                {"t": "Wie viel kostet das?", "en": "How much does this cost?"},
+                {"t": "Ich möchte ein Wasser, bitte", "en": "I would like a water, please"},
+                {"t": "Ich habe einen Tisch reserviert", "en": "I reserved a table"},
+                {"t": "Können Sie mir helfen?", "en": "Can you help me?"},
+                {"t": "Ich fahre morgen nach Berlin", "en": "I travel to Berlin tomorrow"},
+                {"t": "Das Essen war lecker", "en": "The food was tasty"},
+                {"t": "Ich verstehe nicht", "en": "I do not understand"},
+                {"t": "Wo ist die Toilette?", "en": "Where is the toilet?"},
+                {"t": "Ich brauche ein Taxi", "en": "I need a taxi"},
+            ],
+            "grammar": [
+                {"title": "The verb is second", "text": "In a normal sentence the verb is the second part: Ich fahre morgen nach Berlin. Morgen fahre ich nach Berlin."},
+                {"title": "möchten + case", "text": "möchten changes den, die, das: Ich möchte den Kaffee. Ich möchte eine Fahrkarte. Ich möchte das Zimmer."},
+                {"title": "W-questions", "text": "wo, wann, wie, warum, wer, was ... then the verb: Wo ist der Bahnhof? Wann fährt der Zug?"},
+            ],
+        },
+        "B1": {
+            "title": "Everyday life",
+            "items": [
+                {"t": "Ich bin spät, weil der Zug ausgefallen ist", "en": "I am late because the train was cancelled"},
+                {"t": "Meiner Meinung nach ist das eine gute Idee", "en": "In my opinion that is a good idea"},
+                {"t": "Ich arbeite seit drei Jahren hier", "en": "I have worked here for three years"},
+                {"t": "Könnten Sie das bitte wiederholen?", "en": "Could you please repeat that?"},
+                {"t": "Ich freue mich auf das Wochenende", "en": "I look forward to the weekend"},
+                {"t": "Wenn ich Zeit habe, gehe ich ins Fitnessstudio", "en": "If I have time, I go to the gym"},
+                {"t": "Damit habe ich nicht gerechnet", "en": "I did not expect that"},
+                {"t": "Ich muss mich um meine Familie kümmern", "en": "I must take care of my family"},
+                {"t": "Ich lerne Deutsch, um in Berlin zu studieren", "en": "I learn German in order to study in Berlin"},
+                {"t": "Es wäre schön, wenn wir uns morgen treffen könnten", "en": "It would be nice if we could meet tomorrow"},
+            ],
+            "grammar": [
+                {"title": "Verb at the end", "text": "After weil, dass, wenn and ob the verb moves to the end: Ich bin spät, weil der Zug ausgefallen ist."},
+                {"title": "The perfect tense", "text": "haben or sein + past participle: Ich habe gearbeitet. Ich bin gefahren. Most verbs take haben; verbs of movement and sein itself take sein."},
+                {"title": "Polite requests", "text": "Use hätte, könnte, wäre: Ich hätte gern ein Wasser. Könnten Sie wiederholen? Das wäre gut."},
+            ],
+        },
+    },
+}
